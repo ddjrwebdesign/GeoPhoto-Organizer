@@ -1,0 +1,103 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-navy text-white">
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <a href="/" class="flex flex-col leading-tight mb-4" aria-label="Dana Dean Roofing Company home">
+          <span class="text-white font-extrabold text-xl tracking-tight">Dana Dean Roofing</span>
+          <span class="text-blue text-xs font-medium">Since 1990</span>
+        </a>
+        <p class="text-gray-400 text-sm mb-4">
+          Second-generation, family-owned roofing company serving Raleigh &amp; the Triangle with honest work and hand-nailed craftsmanship.
+        </p>
+        <address class="text-gray-400 text-sm not-italic flex flex-col gap-1">
+          <span>3605 Trawick Cir</span>
+          <span>Raleigh, NC 27604</span>
+          <a href="tel:+19199867686" class="hover:text-orange transition-colors mt-1 font-medium text-white">
+            (919) 986-7686
+          </a>
+          <a href="mailto:danadeanroofing@gmail.com" class="hover:text-orange transition-colors text-white">
+            danadeanroofing@gmail.com
+          </a>
+        </address>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Services</h3>
+        <ul class="flex flex-col gap-2">
+          {[
+            { label: 'Roof Replacement', href: '/services/roof-replacement' },
+            { label: 'Roof Repair', href: '/services/roof-repair' },
+            { label: 'Roof Inspection', href: '/services/roof-inspection' },
+            { label: 'Storm Damage', href: '/services/storm-damage' },
+            { label: 'Commercial Roofing', href: '/services/commercial-roofing' },
+            { label: 'Roof Maintenance', href: '/services/roof-maintenance' },
+          ].map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 text-sm hover:text-orange transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Service Areas</h3>
+        <ul class="flex flex-col gap-2">
+          {[
+            { label: 'Raleigh', href: '/service-area/raleigh' },
+            { label: 'Cary', href: '/service-area/cary' },
+            { label: 'Apex', href: '/service-area/apex' },
+            { label: 'Wake Forest', href: '/service-area/wake-forest' },
+            { label: 'Clayton', href: '/service-area/clayton' },
+            { label: 'Garner', href: '/service-area/garner' },
+            { label: 'Fuquay-Varina', href: '/service-area/fuquay-varina' },
+            { label: 'Holly Springs', href: '/service-area/holly-springs' },
+          ].map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 text-sm hover:text-orange transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Company</h3>
+        <ul class="flex flex-col gap-2 mb-6">
+          {[
+            { label: 'About Us', href: '/about' },
+            { label: 'Reviews', href: '/reviews' },
+            { label: 'Projects', href: '/projects' },
+            { label: 'Blog', href: '/blog' },
+            { label: 'Contact', href: '/contact' },
+          ].map((link) => (
+            <li>
+              <a href={link.href} class="text-gray-400 text-sm hover:text-orange transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="flex flex-col gap-1 text-xs text-gray-500">
+          <span>✅ Licensed &amp; Insured</span>
+          <span>✅ 10-Year Transferable Warranty</span>
+          <span>✅ No Payment Until Satisfied</span>
+          <span>✅ Free Roof Inspections</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-gray-500">
+      <p>&copy; {currentYear} Dana Dean Roofing Company. All rights reserved. | License #</p>
+      <a href="/privacy-policy" class="hover:text-orange transition-colors">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
