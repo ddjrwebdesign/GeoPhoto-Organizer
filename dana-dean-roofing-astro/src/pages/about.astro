@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopTrustBar from '../components/TopTrustBar.astro';
+import Header from '../components/Header.astro';
+import TrustProofBar from '../components/TrustProofBar.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import { buildTitle } from '../lib/seo';
+
+const title = buildTitle('About Dana Dean Roofing Company | Raleigh, NC Family-Owned Roofer Since 1990');
+const description = 'Family-owned Dana Dean Roofing has served Raleigh, NC since 1990. Second-generation hand-nailed craftsmanship, 10-year warranty, free inspections. (919) 986-7686.';
+
+const differentiators = [
+  {
+    title: 'Hand-Nailed Installation — Not Stapled',
+    description:
+      "Most roofing crews use pneumatic staplers because it's faster. We hand-nail every shingle, the way it was done when Dana Dean started this company in 1990. Hand-nailing creates a tighter, more consistent seal that holds up better against North Carolina's high winds, humidity, and storm seasons. The difference isn't always visible the day the roof goes on — but it shows up five years later when the stapled roof is failing and ours isn't.",
+  },
+  {
+    title: 'Transferable 10-Year Workmanship Warranty',
+    description:
+      "Our workmanship warranty follows the roof, not the owner. If you sell your home, the warranty transfers to the buyer — a real value-add when listing a property. Most roofers offer 1–2 year warranties on labor. We offer 10 because we stand behind what we build. We have never walked away from a warranty claim.",
+  },
+  {
+    title: 'No Payment Until You Are Satisfied',
+    description:
+      "We don't ask for payment until the job is done, the site is clean, and you have walked the property and approved the work. No large deposits. No pressure to pay before you're happy. This policy puts the accountability exactly where it belongs — on us.",
+  },
+  {
+    title: 'Free Honest Inspections — Roofers, Not Salespeople',
+    description:
+      "When we come to inspect your roof, the person on your roof is a trained roofer — not a commissioned sales rep. We will tell you the truth about your roof's condition. If it needs replacement, we'll tell you that and explain exactly why. If it just needs a repair, we'll tell you that too, and we'll price it fairly. Many of our best long-term customers came to us when we told them they didn't need a full replacement yet.",
+  },
+];
+
+const credentials = [
+  { label: 'GAF Certified Contractor', detail: 'Approved to install GAF roofing systems and back them with manufacturer warranties.' },
+  { label: 'Owens Corning Preferred Contractor', detail: 'Certified installer for Owens Corning Duration shingles and roofing systems.' },
+  { label: 'Licensed & Insured — State of North Carolina', detail: 'Fully licensed roofing contractor in NC. Liability insurance and workers comp on every job.' },
+  { label: 'Better Business Bureau Member', detail: 'Accredited BBB member with a strong complaint-free record.' },
+];
+
+const serviceAreas = [
+  'Raleigh', 'Cary', 'Apex', 'Wake Forest', 'Clayton', 'Garner',
+  'Fuquay-Varina', 'Holly Springs', 'Morrisville', 'Knightdale',
+  'Wendell', 'Zebulon', 'Durham', 'Chapel Hill', 'Carrboro',
+  'Pittsboro', 'Sanford', 'Smithfield', 'Angier', 'Lillington',
+];
+---
+
+<BaseLayout {title} {description}>
+  <TopTrustBar />
+  <Header currentPath="/about" />
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="bg-navy text-white py-20 lg:py-28" aria-labelledby="about-hero-heading">
+      <div class="max-w-5xl mx-auto px-4 text-center">
+        <h1 id="about-hero-heading" class="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight">
+          About Dana Dean Roofing Company
+        </h1>
+        <p class="text-xl lg:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          A second-generation roofing family serving Raleigh since 1990
+        </p>
+      </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20 bg-white" aria-labelledby="story-heading">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <h2 id="story-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-6 leading-tight">
+              35 Years of Honest Roofing in Raleigh
+            </h2>
+            <div class="space-y-5 text-gray-700 leading-relaxed text-lg">
+              <p>
+                Dana Dean Roofing Company was founded in 1990 by Dana Dean, a Raleigh native who believed that honest work
+                and quality materials were the only way to build a roofing business that lasts. He was right.
+              </p>
+              <p>
+                Today, Dana Dean Roofing is a second-generation family operation. What started as a one-truck operation
+                has grown into one of the most trusted roofing companies in the Triangle — not through advertising gimmicks,
+                but through word-of-mouth from homeowners who got exactly what they were promised.
+              </p>
+              <p>
+                We have replaced and repaired thousands of roofs across Wake, Johnston, and Durham counties. We have worked
+                through hurricanes, hail storms, ice storms, and everything the North Carolina climate throws at a roof.
+                We know this market, these neighborhoods, and what it takes to build a roof that performs here.
+              </p>
+              <p>
+                Our office is located at 3605 Trawick Cir, Raleigh, NC 27604. Our crews are local. When you call
+                <a href="tel:+19199867686" class="text-orange font-semibold hover:underline">(919) 986-7686</a>,
+                you reach us — not an answering service.
+              </p>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100">
+            <dl class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-orange text-2xl font-extrabold">35</span>
+                </div>
+                <div>
+                  <dt class="font-bold text-navy text-lg">Years in Business</dt>
+                  <dd class="text-gray-600">Founded 1990. Still family-owned and operated.</dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-orange text-2xl font-extrabold">2</span>
+                </div>
+                <div>
+                  <dt class="font-bold text-navy text-lg">Generations</dt>
+                  <dd class="text-gray-600">Second-generation family ownership. Same values, same commitment.</dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-orange text-xl">★</span>
+                </div>
+                <div>
+                  <dt class="font-bold text-navy text-lg">5-Star Reputation</dt>
+                  <dd class="text-gray-600">Hundreds of verified reviews on Google, Angi, and HomeAdvisor.</dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-orange font-extrabold text-lg">0%</span>
+                </div>
+                <div>
+                  <dt class="font-bold text-navy text-lg">Unanswered Warranty Claims</dt>
+                  <dd class="text-gray-600">We have never walked away from a warranty obligation.</dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Makes Us Different -->
+    <section class="py-20 bg-gray-50" aria-labelledby="differentiators-heading">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-14">
+          <h2 id="differentiators-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+            What Makes Dana Dean Roofing Different
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            These aren't marketing claims. They are practices we have held since 1990 — and they're why
+            our customers send us their neighbors, their children, and their parents.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          {differentiators.map((item, i) => (
+            <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-9 h-9 bg-orange rounded-lg flex items-center justify-center flex-shrink-0 text-white font-bold text-sm">
+                  {i + 1}
+                </div>
+                <h3 class="text-xl font-bold text-navy leading-tight">{item.title}</h3>
+              </div>
+              <p class="text-gray-600 leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Credentials -->
+    <section class="py-20 bg-white" aria-labelledby="credentials-heading">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 id="credentials-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+            Certifications &amp; Credentials
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            We are qualified to install the industry's best roofing systems and back them
+            with both manufacturer and workmanship warranties.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          {credentials.map((cred) => (
+            <div class="flex items-start gap-4 p-6 bg-gray-50 rounded-xl border border-gray-100">
+              <div class="text-orange text-xl flex-shrink-0 mt-0.5">&#10003;</div>
+              <div>
+                <p class="font-bold text-navy text-base mb-1">{cred.label}</p>
+                <p class="text-gray-600 text-sm leading-relaxed">{cred.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 bg-navy text-white rounded-2xl p-8 text-center">
+          <p class="text-white/80 text-lg mb-2">Have questions about our licensing or insurance?</p>
+          <p class="font-bold text-xl">
+            Call us at{' '}
+            <a href="tel:+19199867686" class="text-orange hover:underline">(919) 986-7686</a>
+            {' '}— we're happy to provide proof of insurance before any work begins.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Area Map Section -->
+    <section class="py-20 bg-gray-50" aria-labelledby="service-area-heading">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 id="service-area-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+            Where We Work
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            We serve homeowners and property owners throughout the Raleigh-Durham-Chapel Hill metro
+            and surrounding communities in Wake, Johnston, and Durham counties.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          {serviceAreas.map((city) => (
+            <div class="flex items-center gap-2 bg-white rounded-lg px-4 py-3 border border-gray-100 shadow-sm">
+              <span class="text-orange text-sm">&#9679;</span>
+              <span class="text-navy font-medium text-sm">{city}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="text-center">
+          <p class="text-gray-600 mb-6">Not sure if we serve your area? Give us a call — our service area is flexible for the right job.</p>
+          <a
+            href="tel:+19199867686"
+            class="inline-flex items-center gap-2 bg-navy text-white font-bold px-8 py-4 rounded-xl hover:bg-navy/90 transition-colors text-lg"
+            aria-label="Call Dana Dean Roofing at (919) 986-7686"
+          >
+            Call (919) 986-7686
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <TrustProofBar />
+    <FinalCTA />
+
+  </main>
+
+  <Footer />
+</BaseLayout>

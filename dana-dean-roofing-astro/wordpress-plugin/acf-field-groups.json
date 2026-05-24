@@ -1,0 +1,746 @@
+[
+  {
+    "key": "group_services_001",
+    "title": "Service Details",
+    "fields": [
+      {
+        "key": "field_service_001",
+        "label": "Service Short Description",
+        "name": "service_short_description",
+        "type": "textarea",
+        "instructions": "Brief description shown in cards and excerpts. 1–2 sentences.",
+        "required": 0,
+        "rows": 3
+      },
+      {
+        "key": "field_service_002",
+        "label": "Service Intent Label",
+        "name": "service_intent_label",
+        "type": "text",
+        "instructions": "Short label matching search intent, e.g. 'Roof Replacement Raleigh NC'",
+        "required": 0
+      },
+      {
+        "key": "field_service_003",
+        "label": "Hero Headline",
+        "name": "hero_headline",
+        "type": "text",
+        "instructions": "Main H1 for the service page hero section.",
+        "required": 0
+      },
+      {
+        "key": "field_service_004",
+        "label": "Hero Subheadline",
+        "name": "hero_subheadline",
+        "type": "text",
+        "instructions": "Supporting text below the hero headline.",
+        "required": 0
+      },
+      {
+        "key": "field_service_005",
+        "label": "Primary CTA Text",
+        "name": "primary_cta_text",
+        "type": "text",
+        "instructions": "Button label, e.g. 'Get a Free Roof Replacement Estimate'",
+        "required": 0,
+        "default_value": "Get a Free Inspection"
+      },
+      {
+        "key": "field_service_006",
+        "label": "Primary CTA URL",
+        "name": "primary_cta_url",
+        "type": "url",
+        "instructions": "Destination URL for the primary CTA button.",
+        "required": 0,
+        "default_value": "/contact"
+      },
+      {
+        "key": "field_service_007",
+        "label": "Service Benefits",
+        "name": "service_benefits",
+        "type": "repeater",
+        "instructions": "List the top benefits of this service.",
+        "required": 0,
+        "min": 0,
+        "max": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_service_007a",
+            "label": "Benefit Title",
+            "name": "benefit_title",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_service_007b",
+            "label": "Benefit Description",
+            "name": "benefit_description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 2
+          }
+        ]
+      },
+      {
+        "key": "field_service_008",
+        "label": "Common Problems Solved",
+        "name": "common_problems_solved",
+        "type": "repeater",
+        "instructions": "List problems this service addresses.",
+        "required": 0,
+        "min": 0,
+        "max": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_service_008a",
+            "label": "Problem Title",
+            "name": "problem_title",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_service_008b",
+            "label": "Problem Description",
+            "name": "problem_description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 2
+          }
+        ]
+      },
+      {
+        "key": "field_service_009",
+        "label": "FAQs",
+        "name": "faqs",
+        "type": "repeater",
+        "instructions": "Service-specific FAQ items.",
+        "required": 0,
+        "min": 0,
+        "max": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_service_009a",
+            "label": "Question",
+            "name": "question",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_service_009b",
+            "label": "Answer",
+            "name": "answer",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "key": "field_service_010",
+        "label": "SEO Title",
+        "name": "seo_title",
+        "type": "text",
+        "instructions": "Override the page title for SEO. Recommended 50–60 characters.",
+        "required": 0
+      },
+      {
+        "key": "field_service_011",
+        "label": "SEO Meta Description",
+        "name": "seo_meta_description",
+        "type": "textarea",
+        "instructions": "Meta description. Maximum 155 characters.",
+        "required": 0,
+        "maxlength": 155,
+        "rows": 3
+      },
+      {
+        "key": "field_service_012",
+        "label": "Schema Description",
+        "name": "schema_description",
+        "type": "textarea",
+        "instructions": "Used in JSON-LD schema markup. Describe the service for search engines.",
+        "required": 0,
+        "rows": 4
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "services"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+  },
+  {
+    "key": "group_service_areas_001",
+    "title": "Service Area Details",
+    "fields": [
+      {
+        "key": "field_area_001",
+        "label": "City Name",
+        "name": "city_name",
+        "type": "text",
+        "instructions": "The name of the city or town, e.g. 'Raleigh'",
+        "required": 1
+      },
+      {
+        "key": "field_area_002",
+        "label": "State",
+        "name": "state",
+        "type": "text",
+        "instructions": "Two-letter state abbreviation.",
+        "required": 0,
+        "default_value": "NC"
+      },
+      {
+        "key": "field_area_003",
+        "label": "County",
+        "name": "county",
+        "type": "text",
+        "instructions": "County name, e.g. 'Wake County'",
+        "required": 0
+      },
+      {
+        "key": "field_area_004",
+        "label": "Primary Service Area Headline",
+        "name": "primary_service_area_headline",
+        "type": "text",
+        "instructions": "H1 for the city landing page, e.g. 'Roofing Company in Raleigh, NC'",
+        "required": 0
+      },
+      {
+        "key": "field_area_005",
+        "label": "Local Intro Paragraph",
+        "name": "local_intro_paragraph",
+        "type": "wysiwyg",
+        "instructions": "Opening paragraph unique to this city. Mention local landmarks or neighborhoods for geo-relevance.",
+        "required": 0,
+        "tabs": "all",
+        "toolbar": "basic",
+        "media_upload": 0
+      },
+      {
+        "key": "field_area_006",
+        "label": "Nearby Neighborhoods",
+        "name": "nearby_neighborhoods",
+        "type": "textarea",
+        "instructions": "Comma-separated list of neighborhoods or subdivisions served in this city.",
+        "required": 0,
+        "rows": 3
+      },
+      {
+        "key": "field_area_007",
+        "label": "Local Roofing Problems",
+        "name": "local_roofing_problems",
+        "type": "textarea",
+        "instructions": "Common roofing challenges specific to this area (weather, tree coverage, soil, etc.).",
+        "required": 0,
+        "rows": 4
+      },
+      {
+        "key": "field_area_008",
+        "label": "Local Proof / Project Examples",
+        "name": "local_proof_project_examples",
+        "type": "textarea",
+        "instructions": "Brief descriptions of past projects in this city for social proof.",
+        "required": 0,
+        "rows": 4
+      },
+      {
+        "key": "field_area_009",
+        "label": "City-Specific FAQs",
+        "name": "city_specific_faqs",
+        "type": "repeater",
+        "instructions": "FAQ items unique to this city or region.",
+        "required": 0,
+        "min": 0,
+        "max": 0,
+        "layout": "block",
+        "sub_fields": [
+          {
+            "key": "field_area_009a",
+            "label": "Question",
+            "name": "question",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_area_009b",
+            "label": "Answer",
+            "name": "answer",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "key": "field_area_010",
+        "label": "City SEO Title",
+        "name": "city_seo_title",
+        "type": "text",
+        "instructions": "Page title for SEO. Include city and primary keyword. 50–60 characters.",
+        "required": 0
+      },
+      {
+        "key": "field_area_011",
+        "label": "City Meta Description",
+        "name": "city_meta_description",
+        "type": "textarea",
+        "instructions": "Meta description for this city page. Maximum 155 characters.",
+        "required": 0,
+        "rows": 3
+      },
+      {
+        "key": "field_area_012",
+        "label": "Map Embed",
+        "name": "map_embed",
+        "type": "oembed",
+        "instructions": "Paste a Google Maps URL to embed a map for this city.",
+        "required": 0
+      },
+      {
+        "key": "field_area_013",
+        "label": "Latitude",
+        "name": "latitude",
+        "type": "text",
+        "instructions": "Decimal latitude coordinate for schema markup, e.g. 35.7796",
+        "required": 0
+      },
+      {
+        "key": "field_area_014",
+        "label": "Longitude",
+        "name": "longitude",
+        "type": "text",
+        "instructions": "Decimal longitude coordinate for schema markup, e.g. -78.6382",
+        "required": 0
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "service_areas"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+  },
+  {
+    "key": "group_projects_001",
+    "title": "Project Details",
+    "fields": [
+      {
+        "key": "field_proj_001",
+        "label": "Project Type",
+        "name": "project_type",
+        "type": "select",
+        "instructions": "Select the category that best describes this project.",
+        "required": 1,
+        "choices": {
+          "roof-replacement": "Roof Replacement",
+          "roof-repair": "Roof Repair",
+          "roof-inspection": "Roof Inspection",
+          "storm-damage": "Storm Damage",
+          "commercial": "Commercial",
+          "maintenance": "Maintenance"
+        },
+        "default_value": "roof-replacement",
+        "allow_null": 0,
+        "multiple": 0,
+        "ui": 1,
+        "return_format": "value"
+      },
+      {
+        "key": "field_proj_002",
+        "label": "City",
+        "name": "city",
+        "type": "text",
+        "instructions": "City where the project was completed.",
+        "required": 0
+      },
+      {
+        "key": "field_proj_003",
+        "label": "Neighborhood",
+        "name": "neighborhood",
+        "type": "text",
+        "instructions": "Subdivision or neighborhood name, e.g. 'Brier Creek' or 'North Hills'",
+        "required": 0
+      },
+      {
+        "key": "field_proj_004",
+        "label": "Roofing Service Performed",
+        "name": "roofing_service_performed",
+        "type": "text",
+        "instructions": "Plain-language description, e.g. 'Full Roof Replacement'",
+        "required": 0
+      },
+      {
+        "key": "field_proj_005",
+        "label": "Roof Material",
+        "name": "roof_material",
+        "type": "text",
+        "instructions": "Material installed, e.g. 'Architectural Asphalt Shingles'",
+        "required": 0
+      },
+      {
+        "key": "field_proj_006",
+        "label": "Shingle Brand",
+        "name": "shingle_brand",
+        "type": "text",
+        "instructions": "Brand name, e.g. 'GAF Timberline HDZ' or 'Owens Corning Duration'",
+        "required": 0
+      },
+      {
+        "key": "field_proj_007",
+        "label": "Shingle Color",
+        "name": "shingle_color",
+        "type": "text",
+        "instructions": "Color selected by homeowner, e.g. 'Charcoal' or 'Weathered Wood'",
+        "required": 0
+      },
+      {
+        "key": "field_proj_008",
+        "label": "Problem Found",
+        "name": "problem_found",
+        "type": "textarea",
+        "instructions": "What issue did we identify during inspection?",
+        "required": 0,
+        "rows": 4
+      },
+      {
+        "key": "field_proj_009",
+        "label": "Solution Provided",
+        "name": "solution_provided",
+        "type": "textarea",
+        "instructions": "What work did we perform to resolve the problem?",
+        "required": 0,
+        "rows": 4
+      },
+      {
+        "key": "field_proj_010",
+        "label": "Before Images",
+        "name": "before_images",
+        "type": "gallery",
+        "instructions": "Photos taken before the work began.",
+        "required": 0,
+        "return_format": "array",
+        "preview_size": "medium",
+        "insert": "append",
+        "library": "all",
+        "min": 0,
+        "max": 0,
+        "min_width": 0,
+        "min_height": 0,
+        "max_width": 0,
+        "max_height": 0,
+        "max_size": 0,
+        "mime_types": "jpg, jpeg, png, webp"
+      },
+      {
+        "key": "field_proj_011",
+        "label": "After Images",
+        "name": "after_images",
+        "type": "gallery",
+        "instructions": "Photos taken after the work was completed.",
+        "required": 0,
+        "return_format": "array",
+        "preview_size": "medium",
+        "insert": "append",
+        "library": "all",
+        "min": 0,
+        "max": 0,
+        "min_width": 0,
+        "min_height": 0,
+        "max_width": 0,
+        "max_height": 0,
+        "max_size": 0,
+        "mime_types": "jpg, jpeg, png, webp"
+      },
+      {
+        "key": "field_proj_012",
+        "label": "Completion Date",
+        "name": "completion_date",
+        "type": "date_picker",
+        "instructions": "Date this project was completed.",
+        "required": 0,
+        "display_format": "F j, Y",
+        "return_format": "Y-m-d",
+        "first_day": 0
+      },
+      {
+        "key": "field_proj_013",
+        "label": "Related Service",
+        "name": "related_service",
+        "type": "relationship",
+        "instructions": "Link to the service post that best describes this project.",
+        "required": 0,
+        "post_type": [ "services" ],
+        "taxonomy": "",
+        "filters": [ "search" ],
+        "elements": [ "featured_image" ],
+        "min": 0,
+        "max": 1,
+        "return_format": "object"
+      },
+      {
+        "key": "field_proj_014",
+        "label": "Related Service Area",
+        "name": "related_service_area",
+        "type": "relationship",
+        "instructions": "Link to the service area post for this project's city.",
+        "required": 0,
+        "post_type": [ "service_areas" ],
+        "taxonomy": "",
+        "filters": [ "search" ],
+        "elements": [ "featured_image" ],
+        "min": 0,
+        "max": 1,
+        "return_format": "object"
+      },
+      {
+        "key": "field_proj_015",
+        "label": "Customer Review",
+        "name": "customer_review",
+        "type": "textarea",
+        "instructions": "Optional review or testimonial from the customer for this project.",
+        "required": 0,
+        "rows": 4
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "projects"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+  },
+  {
+    "key": "group_reviews_001",
+    "title": "Review Details",
+    "fields": [
+      {
+        "key": "field_review_001",
+        "label": "Reviewer Name",
+        "name": "reviewer_name",
+        "type": "text",
+        "instructions": "Full name of the reviewer as it should appear publicly.",
+        "required": 1
+      },
+      {
+        "key": "field_review_002",
+        "label": "Review Text",
+        "name": "review_text",
+        "type": "textarea",
+        "instructions": "The full review content.",
+        "required": 1,
+        "rows": 5
+      },
+      {
+        "key": "field_review_003",
+        "label": "Star Rating",
+        "name": "star_rating",
+        "type": "select",
+        "instructions": "Number of stars given by the reviewer.",
+        "required": 1,
+        "choices": {
+          "1": "1 Star",
+          "2": "2 Stars",
+          "3": "3 Stars",
+          "4": "4 Stars",
+          "5": "5 Stars"
+        },
+        "default_value": "5",
+        "allow_null": 0,
+        "multiple": 0,
+        "ui": 1,
+        "return_format": "value"
+      },
+      {
+        "key": "field_review_004",
+        "label": "City",
+        "name": "city",
+        "type": "text",
+        "instructions": "City where the reviewer's home or property is located.",
+        "required": 0
+      },
+      {
+        "key": "field_review_005",
+        "label": "Service Used",
+        "name": "service_used",
+        "type": "text",
+        "instructions": "Which service was performed, e.g. 'Roof Replacement'",
+        "required": 0
+      },
+      {
+        "key": "field_review_006",
+        "label": "Review Source",
+        "name": "review_source",
+        "type": "select",
+        "instructions": "Where this review was originally posted.",
+        "required": 0,
+        "choices": {
+          "google": "Google",
+          "angi": "Angi",
+          "homeadvisor": "HomeAdvisor",
+          "facebook": "Facebook",
+          "direct": "Direct"
+        },
+        "default_value": "google",
+        "allow_null": 0,
+        "multiple": 0,
+        "ui": 1,
+        "return_format": "value"
+      },
+      {
+        "key": "field_review_007",
+        "label": "Review Date",
+        "name": "review_date",
+        "type": "date_picker",
+        "instructions": "Date the review was originally written.",
+        "required": 0,
+        "display_format": "F j, Y",
+        "return_format": "Y-m-d",
+        "first_day": 0
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "reviews"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+  },
+  {
+    "key": "group_faqs_001",
+    "title": "FAQ Details",
+    "fields": [
+      {
+        "key": "field_faq_001",
+        "label": "Question",
+        "name": "question",
+        "type": "text",
+        "instructions": "The full question as it should appear on the site.",
+        "required": 1
+      },
+      {
+        "key": "field_faq_002",
+        "label": "Answer",
+        "name": "answer",
+        "type": "wysiwyg",
+        "instructions": "Detailed answer. Will be used in FAQ schema markup as well.",
+        "required": 1,
+        "tabs": "all",
+        "toolbar": "basic",
+        "media_upload": 0
+      },
+      {
+        "key": "field_faq_003",
+        "label": "Related Service",
+        "name": "related_service",
+        "type": "relationship",
+        "instructions": "Link this FAQ to a specific service page.",
+        "required": 0,
+        "post_type": [ "services" ],
+        "taxonomy": "",
+        "filters": [ "search" ],
+        "elements": [],
+        "min": 0,
+        "max": 1,
+        "return_format": "object"
+      },
+      {
+        "key": "field_faq_004",
+        "label": "Related City",
+        "name": "related_city",
+        "type": "text",
+        "instructions": "If this FAQ is city-specific, enter the city name here.",
+        "required": 0
+      },
+      {
+        "key": "field_faq_005",
+        "label": "FAQ Category",
+        "name": "faq_category",
+        "type": "select",
+        "instructions": "Categorize this FAQ for filtering and display logic.",
+        "required": 0,
+        "choices": {
+          "general": "General",
+          "roof-replacement": "Roof Replacement",
+          "roof-repair": "Roof Repair",
+          "storm-damage": "Storm Damage",
+          "inspection": "Inspection",
+          "commercial": "Commercial",
+          "maintenance": "Maintenance"
+        },
+        "default_value": "general",
+        "allow_null": 0,
+        "multiple": 0,
+        "ui": 1,
+        "return_format": "value"
+      },
+      {
+        "key": "field_faq_006",
+        "label": "Display on Homepage",
+        "name": "display_on_homepage",
+        "type": "true_false",
+        "instructions": "Enable to include this FAQ in the homepage FAQ section.",
+        "required": 0,
+        "default_value": 0,
+        "ui": 1,
+        "ui_on_text": "Yes",
+        "ui_off_text": "No"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "faqs"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+  }
+]
