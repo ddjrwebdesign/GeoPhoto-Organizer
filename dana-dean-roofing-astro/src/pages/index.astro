@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopTrustBar from '../components/TopTrustBar.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TrustProofBar from '../components/TrustProofBar.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import SupportSection from '../components/SupportSection.astro';
+import ServiceAreaGrid from '../components/ServiceAreaGrid.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import FAQSection from '../components/FAQSection.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import { getServices, getServiceAreas, getReviews, getFaqs } from '../lib/wordpress';
+import { localBusinessSchema, faqSchema } from '../lib/schema';
+import { buildTitle } from '../lib/seo';
+
+let services: any[] = [];
+let serviceAreas: any[] = [];
+let reviews: any[] = [];
+let faqs: any[] = [];
+
+try {
+  [services, serviceAreas, reviews, faqs] = await Promise.all([
+    getServices(),
+    getServiceAreas(),
+    getReviews(),
+    getFaqs(),
+  ]);
+} catch {
+  // WordPress not available — all components use built-in fallback data
+}
+
+const faqData = faqs.length > 0
+  ? faqs.map((f: any) => ({
+      question: f.title?.rendered ?? '',
+      answer: f.acf?.answer ?? f.content?.rendered?.replace(/<[^>]+>/g, '') ?? '',
+    }))
+  : [];
+
+const schema = JSON.stringify([
+  localBusinessSchema(),
+  ...(faqData.length > 0 ? [faqSchema(faqData)] : []),
+]);
+
+const title = buildTitle('Roofing Company in Raleigh, NC | Dana Dean Roofing');
+const description =
+  'Dana Dean Roofing Company — Raleigh\'s trusted family-owned roofer since 1990. Roof replacement, repair, inspections, and storm damage help. Free inspections. Hand-nailed installation. Call (919) 986-7686.';
+---
+
+<BaseLayout {title} {description} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath="/" />
+  <main id="main-content">
+    <Hero />
+    <TrustProofBar />
+    <ServicesSection services={services} />
+    <WhyChooseUs />
+    <ProcessSection />
+    <SupportSection />
+    <ServiceAreaGrid areas={serviceAreas} />
+    <ReviewsSection reviews={reviews} />
+    <FAQSection faqs={faqData} />
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

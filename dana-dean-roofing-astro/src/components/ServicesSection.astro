@@ -1,0 +1,81 @@
+---
+import ServiceCard from './ServiceCard.astro';
+
+interface Props {
+  services?: any[];
+}
+
+const { services = [] } = Astro.props;
+
+const fallbackServices = [
+  {
+    slug: 'roof-replacement',
+    title: 'Roof Replacement',
+    icon: '🏚️',
+    description: 'Full roof replacement with hand-nailed installation and your choice of architectural shingles, metal, or other premium materials.',
+  },
+  {
+    slug: 'roof-repair',
+    title: 'Roof Repair',
+    icon: '🔧',
+    description: 'Fast, honest repairs for leaks, missing shingles, flashing failures, and storm damage. We fix the real problem, not just the symptoms.',
+  },
+  {
+    slug: 'roof-inspection',
+    title: 'Roof Inspections',
+    icon: '🔍',
+    description: 'Free, no-pressure roof inspections by an experienced roofer — not a salesperson. Know the true condition of your roof.',
+  },
+  {
+    slug: 'insurance-claim',
+    title: 'Insurance Claim Help',
+    icon: '📋',
+    description: 'We work directly with your insurance adjuster to document storm damage, maximize your claim, and handle the paperwork.',
+  },
+  {
+    slug: 'commercial-roofing',
+    title: 'Commercial Roofing',
+    icon: '🏢',
+    description: 'Commercial roof installation, repair, and maintenance for flat and low-slope roofing systems in the Raleigh area.',
+  },
+  {
+    slug: 'roof-maintenance',
+    title: 'Roof Maintenance',
+    icon: '🛡️',
+    description: 'Preventive maintenance programs to extend the life of your roof and catch small problems before they become expensive ones.',
+  },
+];
+
+const displayServices = services.length > 0
+  ? services.map((s: any) => ({
+      slug: s.slug,
+      title: s.title?.rendered ?? s.title ?? '',
+      description: s.excerpt?.rendered?.replace(/<[^>]+>/g, '') ?? s.description ?? '',
+      icon: s.acf?.icon ?? '🏠',
+    }))
+  : fallbackServices;
+---
+
+<section class="py-16 bg-white" aria-labelledby="services-heading">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 id="services-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+        Roofing Services in Raleigh &amp; the Triangle
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        From a single shingle to a full replacement, we handle every roofing need with the same commitment to quality craftsmanship.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {displayServices.map((service) => (
+        <ServiceCard
+          title={service.title}
+          slug={service.slug}
+          description={service.description}
+          icon={service.icon}
+        />
+      ))}
+    </div>
+  </div>
+</section>

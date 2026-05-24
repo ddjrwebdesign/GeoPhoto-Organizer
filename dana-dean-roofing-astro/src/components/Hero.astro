@@ -1,0 +1,58 @@
+---
+import LeadForm from './LeadForm.astro';
+
+interface Props {
+  headline?: string;
+  subheadline?: string;
+  ctaText?: string;
+}
+
+const {
+  headline = "Raleigh's Family-Owned Roofing Company for Honest, Hand-Nailed Roofing",
+  subheadline = "Roof replacement, roof repair, inspections, and storm damage help from a second-generation roofing company built on craftsmanship, clear communication, and no-pressure recommendations.",
+  ctaText = "Schedule Free Inspection",
+} = Astro.props;
+---
+
+<section class="bg-gradient-to-br from-navy to-blue text-white py-16 lg:py-24 min-h-screen flex items-center">
+  <div class="max-w-7xl mx-auto px-4 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-orange font-semibold text-sm uppercase tracking-wider mb-4">
+          Serving Raleigh &amp; the Triangle Since 1990
+        </p>
+        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight mb-6">
+          {headline}
+        </h1>
+        <p class="text-lg text-white/80 mb-8 leading-relaxed">
+          {subheadline}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="#lead-form"
+            class="bg-orange text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-orange/90 transition-colors text-lg"
+          >
+            {ctaText}
+          </a>
+          <a
+            href="tel:+19199867686"
+            class="border-2 border-white text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-white hover:text-navy transition-colors text-lg"
+            aria-label="Call Dana Dean Roofing at (919) 986-7686"
+          >
+            Call (919) 986-7686
+          </a>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-4 text-sm text-white/70">
+          <span>✓ Licensed &amp; Insured</span>
+          <span>✓ 10-Year Warranty</span>
+          <span>✓ Free Inspections</span>
+          <span>✓ No Pressure</span>
+        </div>
+      </div>
+
+      <div id="lead-form">
+        <LeadForm />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import TrustProofBar from '../../components/TrustProofBar.astro';
+import ServiceAreaGrid from '../../components/ServiceAreaGrid.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllSlugs, getPostBySlug, getServiceAreas } from '../../lib/wordpress';
+import { localBusinessSchema, serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
+import { buildTitle } from '../../lib/seo';
+import { BUSINESS } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const staticServiceSlugs = [
+    'roof-replacement',
+    'roof-repair',
+    'roof-inspection',
+    'storm-damage',
+    'commercial-roofing',
+    'roof-maintenance',
+  ];
+
+  let wpSlugs: string[] = [];
+  try {
+    wpSlugs = await getAllSlugs('services');
+  } catch {
+    // WordPress not available
+  }
+
+  const allSlugs = [...new Set([...staticServiceSlugs, ...wpSlugs])];
+  return allSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const coreServiceSlugs = [
+  'roof-replacement',
+  'roof-repair',
+  'roof-inspection',
+  'storm-damage',
+  'commercial-roofing',
+  'roof-maintenance',
+];
+
+const { slug } = Astro.params;
+
+let service: any = null;
+let serviceAreas: any[] = [];
+
+try {
+  [service, serviceAreas] = await Promise.all([
+    getPostBySlug('services', slug),
+    getServiceAreas(),
+  ]);
+} catch {
+  // WordPress not available
+}
+
+const serviceNames: Record<string, string> = {
+  'roof-replacement': 'Roof Replacement',
+  'roof-repair': 'Roof Repair',
+  'roof-inspection': 'Roof Inspection',
+  'storm-damage': 'Storm Damage Help',
+  'commercial-roofing': 'Commercial Roofing',
+  'roof-maintenance': 'Roof Maintenance',
+};
+
+const serviceDescriptions: Record<string, string> = {
+  'roof-replacement': 'Full roof replacement in Raleigh with hand-nailed installation, premium materials, and a 10-year transferable warranty.',
+  'roof-repair': 'Fast, honest roof repair for leaks, storm damage, and worn shingles anywhere in the Raleigh Triangle area.',
+  'roof-inspection': 'Free, no-pressure roof inspections by experienced roofers — not salespeople. Know the true condition of your roof.',
+  'storm-damage': 'Storm damage and insurance claim assistance. We document damage, work with your adjuster, and maximize your claim.',
+  'commercial-roofing': 'Commercial roofing installation and repair for flat and low-slope systems across the Raleigh metro area.',
+  'roof-maintenance': 'Preventive roof maintenance programs to extend the life of your roof and prevent costly repairs.',
+};
+
+const serviceName = service?.title?.rendered ?? serviceNames[slug] ?? slug;
+const serviceDescription = service?.excerpt?.rendered?.replace(/<[^>]+>/g, '')
+  ?? serviceDescriptions[slug]
+  ?? `Professional ${serviceName} services in Raleigh, NC by Dana Dean Roofing.`;
+
+const serviceContent = service?.content?.rendered ?? null;
+
+const serviceFaqs = (service?.acf?.faqs ?? []).map((f: any) => ({
+  question: f.question,
+  answer: f.answer,
+}));
+
+const pageUrl = `${BUSINESS.url}/services/${slug}`;
+
+const schema = JSON.stringify([
+  localBusinessSchema(),
+  serviceSchema(serviceName, serviceDescription, pageUrl),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Services', url: `${BUSINESS.url}/services` },
+    { name: serviceName, url: pageUrl },
+  ]),
+  ...(serviceFaqs.length > 0 ? [faqSchema(serviceFaqs)] : []),
+]);
+
+const title = buildTitle(`${serviceName} in Raleigh, NC`);
+---
+
+<BaseLayout {title} description={serviceDescription} canonical={pageUrl} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath={`/services/${slug}`} />
+  <main id="main-content">
+    <nav aria-label="Breadcrumb" class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4">
+        <ol class="flex items-center gap-2 text-sm text-gray-500" role="list">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li><a href="/services/roof-replacement" class="hover:text-orange transition-colors">Services</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li class="text-navy font-medium" aria-current="page">{serviceName}</li>
+        </ol>
+      </div>
+    </nav>
+
+    <Hero
+      headline={`${serviceName} in Raleigh & the Triangle`}
+      subheadline={serviceDescription}
+      ctaText="Schedule Free Inspection"
+    />
+    <TrustProofBar />
+
+    {serviceContent ? (
+      <section class="py-16 bg-white" aria-labelledby="service-content-heading">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 id="service-content-heading" class="text-3xl font-extrabold text-navy mb-8">
+            About Our {serviceName} Service
+          </h2>
+          <div class="prose prose-lg max-w-none text-gray-700" set:html={serviceContent} />
+        </div>
+      </section>
+    ) : (
+      <section class="py-16 bg-white" aria-labelledby="service-details-heading">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 id="service-details-heading" class="text-3xl font-extrabold text-navy mb-8">
+            Why Choose Dana Dean for {serviceName}?
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-gray-700">
+            <div>
+              <h3 class="font-bold text-navy text-lg mb-3">The Problems We Solve</h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex gap-2"><span class="text-orange">✓</span> Leaks and water damage</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> Storm and hail damage</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> Missing or damaged shingles</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> Flashing failures around chimneys and vents</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> End-of-life roofing systems</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-lg mb-3">Our Approach</h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex gap-2"><span class="text-orange">✓</span> Free, honest inspection first</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> Hand-nailed installation</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> Premium materials, clear warranties</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> Daily cleanup, minimal disruption</li>
+                <li class="flex gap-2"><span class="text-orange">✓</span> No payment until you are satisfied</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <ServiceAreaGrid areas={serviceAreas} />
+    <FAQSection faqs={serviceFaqs} />
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

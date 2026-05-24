@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import Header from '../../components/Header.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllSlugs, getPostBySlug } from '../../lib/wordpress';
+import { buildTitle, BUSINESS } from '../../lib/seo';
+import { localBusinessSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  let slugs: string[] = [];
+  try {
+    slugs = await getAllSlugs('posts');
+  } catch {
+    // WordPress not available
+  }
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+
+let post: any = null;
+try {
+  post = await getPostBySlug('posts', slug);
+} catch {
+  // WordPress not available
+}
+
+const postTitle = post?.title?.rendered ?? 'Blog Post';
+const content = post?.content?.rendered ?? '';
+const excerpt = post?.excerpt?.rendered?.replace(/<[^>]+>/g, '') ?? '';
+const authorName = post?._embedded?.author?.[0]?.name ?? 'Dana Dean Roofing';
+const dateRaw = post?.date ?? null;
+const dateFormatted = dateRaw
+  ? new Date(dateRaw).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  : null;
+const relatedService = post?.acf?.related_service ?? null;
+
+const description = excerpt || `Read our roofing blog post: ${postTitle}. Expert roofing advice from Dana Dean Roofing Company in Raleigh, NC.`;
+const pageUrl = `${BUSINESS.url}/blog/${slug}`;
+
+const schema = JSON.stringify([
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Blog', url: `${BUSINESS.url}/blog` },
+    { name: postTitle, url: pageUrl },
+  ]),
+]);
+
+const title = buildTitle(postTitle);
+---
+
+<BaseLayout {title} {description} canonical={pageUrl} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath="/blog" />
+  <main id="main-content">
+    <nav aria-label="Breadcrumb" class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4">
+        <ol class="flex items-center gap-2 text-sm text-gray-500" role="list">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li><a href="/blog" class="hover:text-orange transition-colors">Blog</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li class="text-navy font-medium" aria-current="page" set:html={postTitle} />
+        </ol>
+      </div>
+    </nav>
+
+    <article class="py-16 bg-white">
+      <div class="max-w-3xl mx-auto px-4">
+        <header class="mb-10">
+          <h1 class="text-3xl lg:text-4xl font-extrabold text-navy mb-4 leading-tight" set:html={postTitle} />
+          <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 pb-6 border-b border-gray-200">
+            <span>By <strong class="text-navy">{authorName}</strong></span>
+            {dateFormatted && (
+              <time datetime={dateRaw ?? undefined}>{dateFormatted}</time>
+            )}
+            {relatedService && (
+              <a
+                href={`/services/${relatedService}`}
+                class="bg-navy/10 text-navy font-semibold px-3 py-1 rounded-full hover:bg-navy hover:text-white transition-colors"
+              >
+                {relatedService.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())}
+              </a>
+            )}
+          </div>
+        </header>
+
+        {content ? (
+          <div class="prose prose-lg max-w-none text-gray-700" set:html={content} />
+        ) : (
+          <p class="text-gray-500 italic">Content not available.</p>
+        )}
+
+        <div class="mt-12 bg-navy/5 border border-navy/10 rounded-2xl p-8 text-center">
+          <p class="text-navy font-bold text-xl mb-2">Need Roofing Help in Raleigh?</p>
+          <p class="text-gray-600 mb-6">Dana Dean Roofing has served the Triangle since 1990. Free inspections, honest advice.</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/#lead-form" class="bg-orange text-white font-bold px-8 py-3 rounded-xl hover:bg-orange/90 transition-colors">
+              Schedule Free Inspection
+            </a>
+            <a
+              href="tel:+19199867686"
+              class="border-2 border-navy text-navy font-bold px-8 py-3 rounded-xl hover:bg-navy hover:text-white transition-colors"
+              aria-label="Call Dana Dean Roofing at (919) 986-7686"
+            >
+              Call (919) 986-7686
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,106 @@
+---
+interface Props {
+  faqs?: Array<{ question: string; answer: string }>;
+}
+
+const { faqs = [] } = Astro.props;
+
+const fallbackFaqs = [
+  {
+    question: 'How much does a roof replacement cost in Raleigh?',
+    answer: 'Roof replacement costs in Raleigh typically range from $8,000 to $20,000+ depending on the size of your home, the materials you choose, and the complexity of your roof. A standard 2,000 sq ft home with architectural shingles usually falls between $10,000 and $14,000. We provide free, detailed estimates with no pressure or obligation.',
+  },
+  {
+    question: 'How long does a roof replacement take?',
+    answer: 'Most residential roof replacements in Raleigh are completed in one to two days. Larger or more complex roofs may take two to three days. We always give you a clear timeline before we start and keep you informed throughout the project.',
+  },
+  {
+    question: 'Will my insurance cover roof damage?',
+    answer: 'It depends on your policy and the cause of the damage. Insurance typically covers sudden, accidental damage from storms (hail, wind, fallen trees) but not gradual wear and deterioration. After a storm, we will inspect your roof and help you determine whether you have a viable insurance claim. We work directly with your adjuster to document all damage.',
+  },
+  {
+    question: 'What is a hand-nailed roof vs. a stapled roof?',
+    answer: 'Hand-nailing means each shingle is individually secured with roofing nails driven by hand or a controlled nail gun at the proper depth. Stapled roofs use staples, which have less holding power and are more likely to fail in high winds. Hand-nailing produces a stronger, longer-lasting roof and is required by many manufacturers to maintain warranty coverage. Dana Dean Roofing always hand-nails.',
+  },
+  {
+    question: 'Do you offer free roof inspections?',
+    answer: 'Yes. We offer completely free roof inspections with no pressure and no obligation. Our inspections are performed by experienced roofers, not salespeople. We will give you an honest assessment of your roof and tell you exactly what we find — including if your roof does not need to be replaced.',
+  },
+];
+
+const displayFaqs = faqs.length > 0 ? faqs : fallbackFaqs;
+---
+
+<section class="bg-gray-50 py-16 lg:py-24" aria-labelledby="faq-heading">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 id="faq-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+        Frequently Asked Questions
+      </h2>
+      <p class="text-gray-600 text-lg">
+        Honest answers to the questions we hear most from Raleigh homeowners.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3" role="list">
+      {displayFaqs.map((faq, index) => (
+        <div
+          class="bg-white border border-gray-200 rounded-xl overflow-hidden"
+          role="listitem"
+        >
+          <button
+            type="button"
+            class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-semibold text-navy hover:text-orange transition-colors"
+            aria-expanded="false"
+            aria-controls={`faq-answer-${index}`}
+            data-faq-toggle
+          >
+            <span>{faq.question}</span>
+            <svg
+              class="w-5 h-5 shrink-0 transition-transform duration-200"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+              data-faq-icon
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div
+            id={`faq-answer-${index}`}
+            class="hidden px-6 pb-5 text-gray-600 text-sm leading-relaxed"
+            aria-hidden="true"
+          >
+            {faq.answer}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const toggles = document.querySelectorAll('[data-faq-toggle]');
+
+  toggles.forEach((button) => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      const controlsId = button.getAttribute('aria-controls');
+      const answer = controlsId ? document.getElementById(controlsId) : null;
+      const icon = button.querySelector('[data-faq-icon]');
+
+      button.setAttribute('aria-expanded', String(!expanded));
+
+      if (answer) {
+        answer.classList.toggle('hidden');
+        answer.setAttribute('aria-hidden', String(expanded));
+      }
+
+      if (icon) {
+        icon.classList.toggle('rotate-180');
+      }
+    });
+  });
+</script>

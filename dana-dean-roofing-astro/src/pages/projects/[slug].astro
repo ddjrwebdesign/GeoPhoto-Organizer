@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import Header from '../../components/Header.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllSlugs, getPostBySlug } from '../../lib/wordpress';
+import { buildTitle, BUSINESS } from '../../lib/seo';
+import { localBusinessSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  let slugs: string[] = [];
+  try {
+    slugs = await getAllSlugs('projects');
+  } catch {
+    // WordPress not available
+  }
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+
+let project: any = null;
+try {
+  project = await getPostBySlug('projects', slug);
+} catch {
+  // WordPress not available
+}
+
+const projectTitle = project?.title?.rendered ?? 'Roofing Project';
+const city = project?.acf?.city ?? '';
+const serviceType = project?.acf?.service_type ?? '';
+const problemFound = project?.acf?.problem_found ?? '';
+const solution = project?.acf?.solution ?? '';
+const content = project?.content?.rendered ?? '';
+const beforeImage = project?._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null;
+const afterImage = project?.acf?.after_image ?? null;
+
+const description = `${projectTitle}${city ? ` in ${city}, NC` : ''} — See how Dana Dean Roofing solved this roofing challenge with expert craftsmanship.`;
+const pageUrl = `${BUSINESS.url}/projects/${slug}`;
+
+const schema = JSON.stringify([
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Projects', url: `${BUSINESS.url}/projects` },
+    { name: projectTitle, url: pageUrl },
+  ]),
+]);
+
+const title = buildTitle(projectTitle);
+---
+
+<BaseLayout {title} {description} canonical={pageUrl} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath="/projects" />
+  <main id="main-content">
+    <nav aria-label="Breadcrumb" class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4">
+        <ol class="flex items-center gap-2 text-sm text-gray-500" role="list">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li><a href="/projects" class="hover:text-orange transition-colors">Projects</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li class="text-navy font-medium" aria-current="page">{projectTitle}</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="bg-navy text-white py-12">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="flex flex-wrap gap-3 mb-4">
+          {city && (
+            <a href={`/service-area/${city.toLowerCase().replace(/\s+/g, '-')}`} class="bg-white/10 text-white text-sm px-3 py-1 rounded-full hover:bg-white/20 transition-colors">
+              {city}, NC
+            </a>
+          )}
+          {serviceType && (
+            <span class="bg-orange text-white text-sm px-3 py-1 rounded-full">{serviceType}</span>
+          )}
+        </div>
+        <h1 class="text-3xl lg:text-4xl font-extrabold">{projectTitle}</h1>
+      </div>
+    </section>
+
+    <article class="py-16 bg-white">
+      <div class="max-w-5xl mx-auto px-4">
+        {(beforeImage || afterImage) && (
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+            {beforeImage && (
+              <div>
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Before</p>
+                <img
+                  src={beforeImage}
+                  alt={`Before: ${projectTitle}`}
+                  class="w-full rounded-xl object-cover aspect-video"
+                  loading="lazy"
+                  width="600"
+                  height="338"
+                />
+              </div>
+            )}
+            {afterImage && (
+              <div>
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">After</p>
+                <img
+                  src={afterImage}
+                  alt={`After: ${projectTitle}`}
+                  class="w-full rounded-xl object-cover aspect-video"
+                  loading="lazy"
+                  width="600"
+                  height="338"
+                />
+              </div>
+            )}
+          </div>
+        )}
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div class="lg:col-span-2">
+            {problemFound && (
+              <div class="mb-8">
+                <h2 class="text-xl font-bold text-navy mb-3">The Problem</h2>
+                <p class="text-gray-700 leading-relaxed">{problemFound}</p>
+              </div>
+            )}
+            {solution && (
+              <div class="mb-8">
+                <h2 class="text-xl font-bold text-navy mb-3">Our Solution</h2>
+                <p class="text-gray-700 leading-relaxed">{solution}</p>
+              </div>
+            )}
+            {content && (
+              <div class="prose prose-lg max-w-none text-gray-700" set:html={content} />
+            )}
+          </div>
+
+          <aside class="lg:col-span-1">
+            <div class="bg-gray-50 rounded-xl p-6 sticky top-24">
+              <h3 class="font-bold text-navy mb-4">Project Details</h3>
+              <dl class="flex flex-col gap-3 text-sm">
+                {city && (
+                  <div>
+                    <dt class="text-gray-500">Location</dt>
+                    <dd class="font-semibold text-navy">
+                      <a href={`/service-area/${city.toLowerCase().replace(/\s+/g, '-')}`} class="hover:text-orange transition-colors">
+                        {city}, NC
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {serviceType && (
+                  <div>
+                    <dt class="text-gray-500">Service</dt>
+                    <dd class="font-semibold text-navy">
+                      <a href={`/services/${serviceType.toLowerCase().replace(/\s+/g, '-')}`} class="hover:text-orange transition-colors">
+                        {serviceType}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              <a
+                href="#"
+                onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                class="block w-full text-center mt-6 bg-orange text-white font-bold py-3 rounded-xl hover:bg-orange/90 transition-colors"
+              >
+                Get a Free Inspection
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

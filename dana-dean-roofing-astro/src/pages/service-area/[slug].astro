@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import TrustProofBar from '../../components/TrustProofBar.astro';
+import ServicesSection from '../../components/ServicesSection.astro';
+import ServiceAreaGrid from '../../components/ServiceAreaGrid.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { getAllSlugs, getPostBySlug, getReviews } from '../../lib/wordpress';
+import { localBusinessSchema, breadcrumbSchema } from '../../lib/schema';
+import { buildTitle, BUSINESS } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const staticCitySlugs = [
+    'raleigh', 'cary', 'apex', 'wake-forest', 'clayton', 'garner',
+    'fuquay-varina', 'holly-springs', 'knightdale', 'morrisville',
+    'wendell', 'zebulon', 'angier', 'willow-spring', 'youngsville', 'durham',
+  ];
+
+  let wpSlugs: string[] = [];
+  try {
+    wpSlugs = await getAllSlugs('service_areas');
+  } catch {
+    // WordPress not available
+  }
+
+  const allSlugs = [...new Set([...staticCitySlugs, ...wpSlugs])];
+  return allSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const cityFallbacks = [
+  { name: 'Raleigh', slug: 'raleigh' },
+  { name: 'Cary', slug: 'cary' },
+  { name: 'Apex', slug: 'apex' },
+  { name: 'Wake Forest', slug: 'wake-forest' },
+  { name: 'Clayton', slug: 'clayton' },
+  { name: 'Garner', slug: 'garner' },
+  { name: 'Fuquay-Varina', slug: 'fuquay-varina' },
+  { name: 'Holly Springs', slug: 'holly-springs' },
+  { name: 'Knightdale', slug: 'knightdale' },
+  { name: 'Morrisville', slug: 'morrisville' },
+  { name: 'Wendell', slug: 'wendell' },
+  { name: 'Zebulon', slug: 'zebulon' },
+  { name: 'Angier', slug: 'angier' },
+  { name: 'Willow Spring', slug: 'willow-spring' },
+  { name: 'Youngsville', slug: 'youngsville' },
+  { name: 'Durham', slug: 'durham' },
+];
+
+const { slug } = Astro.params;
+
+let area: any = null;
+let reviews: any[] = [];
+
+try {
+  [area, reviews] = await Promise.all([
+    getPostBySlug('service_areas', slug),
+    getReviews(),
+  ]);
+} catch {
+  // WordPress not available
+}
+
+const fallbackCity = cityFallbacks.find((c) => c.slug === slug);
+const cityName = area?.title?.rendered ?? fallbackCity?.name ?? slug.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
+const cityContent = area?.content?.rendered ?? null;
+
+const description = `Dana Dean Roofing Company provides expert roof replacement, repair, inspections, and storm damage help in ${cityName}, NC. Family-owned since 1990. Free inspections. Call (919) 986-7686.`;
+const pageUrl = `${BUSINESS.url}/service-area/${slug}`;
+
+const schema = JSON.stringify([
+  localBusinessSchema({
+    areaServed: {
+      '@type': 'City',
+      name: cityName,
+      containedInPlace: { '@type': 'State', name: 'North Carolina' },
+    },
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Service Areas', url: `${BUSINESS.url}/service-area` },
+    { name: cityName, url: pageUrl },
+  ]),
+]);
+
+const title = buildTitle(`Roofing Company in ${cityName}, NC`);
+---
+
+<BaseLayout {title} {description} canonical={pageUrl} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath={`/service-area/${slug}`} />
+  <main id="main-content">
+    <nav aria-label="Breadcrumb" class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4">
+        <ol class="flex items-center gap-2 text-sm text-gray-500" role="list">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li><a href="/service-area/raleigh" class="hover:text-orange transition-colors">Service Areas</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li class="text-navy font-medium" aria-current="page">{cityName}</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="bg-gradient-to-br from-navy to-blue text-white py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-orange font-semibold text-sm uppercase tracking-wider mb-4">
+              Serving {cityName} Since 1990
+            </p>
+            <h1 class="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">
+              Roofing Company in {cityName}, NC
+            </h1>
+            <p class="text-white/80 text-lg mb-8 leading-relaxed">
+              {description}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#lead-form" class="bg-orange text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-orange/90 transition-colors text-lg">
+                Schedule Free Inspection
+              </a>
+              <a
+                href="tel:+19199867686"
+                class="border-2 border-white text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-white hover:text-navy transition-colors text-lg"
+                aria-label="Call Dana Dean Roofing at (919) 986-7686"
+              >
+                Call (919) 986-7686
+              </a>
+            </div>
+          </div>
+          <div id="lead-form">
+            <LeadForm />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <TrustProofBar />
+
+    {cityContent ? (
+      <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 class="text-3xl font-extrabold text-navy mb-8">
+            Roofing Services in {cityName}, NC
+          </h2>
+          <div class="prose prose-lg max-w-none text-gray-700" set:html={cityContent} />
+        </div>
+      </section>
+    ) : (
+      <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 class="text-3xl font-extrabold text-navy mb-6">
+            Trusted Roofers in {cityName}
+          </h2>
+          <div class="text-gray-700 space-y-4 leading-relaxed">
+            <p>
+              Dana Dean Roofing Company has been serving {cityName} homeowners and businesses since 1990. As a second-generation, family-owned company, we bring a personal commitment to every roof we touch — whether it is a quick repair, a full replacement, or storm damage assessment.
+            </p>
+            <p>
+              {cityName} homeowners trust us for honest, no-pressure roof inspections, hand-nailed installations, and our promise that you do not pay until the job is done to your complete satisfaction.
+            </p>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <ServicesSection />
+    <ServiceAreaGrid />
+    <ReviewsSection reviews={reviews} />
+    <FAQSection />
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

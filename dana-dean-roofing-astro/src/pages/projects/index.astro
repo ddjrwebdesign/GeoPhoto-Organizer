@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import Header from '../../components/Header.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { getProjects } from '../../lib/wordpress';
+import { buildTitle, BUSINESS } from '../../lib/seo';
+import { localBusinessSchema, breadcrumbSchema } from '../../lib/schema';
+
+let projects: any[] = [];
+try {
+  projects = await getProjects();
+} catch {
+  // WordPress not available
+}
+
+const title = buildTitle('Roofing Projects in Raleigh, NC');
+const description = 'See completed roofing projects from Dana Dean Roofing Company across Raleigh and the Triangle. Roof replacements, repairs, and storm damage restorations.';
+
+const schema = JSON.stringify([
+  localBusinessSchema(),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Projects', url: `${BUSINESS.url}/projects` },
+  ]),
+]);
+---
+
+<BaseLayout {title} {description} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath="/projects" />
+  <main id="main-content">
+    <section class="bg-navy text-white py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-4xl lg:text-5xl font-extrabold mb-4">Our Roofing Projects</h1>
+        <p class="text-white/80 text-lg max-w-2xl">
+          Browse completed roof replacements, repairs, and restorations across Raleigh and the Triangle.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        {projects.length > 0 ? (
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project: any) => {
+              const title = project.title?.rendered ?? 'Roofing Project';
+              const slug = project.slug;
+              const city = project.acf?.city ?? '';
+              const serviceType = project.acf?.service_type ?? '';
+              const imageUrl = project._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null;
+
+              return (
+                <article class="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                  <a href={`/projects/${slug}`} aria-label={`View project: ${title}`}>
+                    {imageUrl ? (
+                      <img
+                        src={imageUrl}
+                        alt={`${title} — before photo`}
+                        class="w-full h-48 object-cover"
+                        loading="lazy"
+                        width="400"
+                        height="200"
+                      />
+                    ) : (
+                      <div class="w-full h-48 bg-gray-100 flex items-center justify-center text-gray-400">
+                        <span class="text-5xl" aria-hidden="true">🏠</span>
+                      </div>
+                    )}
+                    <div class="p-5">
+                      <h2 class="font-bold text-navy text-lg mb-1">{title}</h2>
+                      <div class="flex items-center gap-3 text-sm text-gray-500 mb-3">
+                        {city && <span>{city}, NC</span>}
+                        {serviceType && (
+                          <span class="bg-navy/10 text-navy px-2 py-0.5 rounded-full text-xs font-semibold">{serviceType}</span>
+                        )}
+                      </div>
+                      <span class="text-orange font-semibold text-sm">View Project &rarr;</span>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="text-center py-24">
+            <div class="text-6xl mb-6" aria-hidden="true">🏠</div>
+            <h2 class="text-2xl font-bold text-navy mb-3">Projects Coming Soon</h2>
+            <p class="text-gray-600 mb-8 max-w-lg mx-auto">
+              We are building out our project gallery. In the meantime, call us to hear about our recent work in your neighborhood.
+            </p>
+            <a
+              href="tel:+19199867686"
+              class="inline-block bg-orange text-white font-bold px-8 py-4 rounded-xl hover:bg-orange/90 transition-colors"
+            >
+              Call (919) 986-7686
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>
