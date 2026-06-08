@@ -1,0 +1,38 @@
+---
+const badges = [
+  {
+    icon: '🏗️',
+    title: '35+ Years Experience',
+    description: 'Serving Raleigh homeowners since 1990 with second-generation craftsmanship.',
+  },
+  {
+    icon: '👨‍👩‍👧',
+    title: 'Family Owned & Operated',
+    description: 'Not a franchise. A local family business with real accountability.',
+  },
+  {
+    icon: '🛡️',
+    title: '10-Year Transferable Warranty',
+    description: 'Workmanship warranty that transfers if you sell your home.',
+  },
+  {
+    icon: '✋',
+    title: 'No Payment Until Satisfied',
+    description: "You don't pay until the job is done right and you approve.",
+  },
+];
+---
+
+<section class="bg-gray-50 border-y border-gray-200 py-10" aria-label="Trust indicators">
+  <div class="max-w-7xl mx-auto px-4">
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-6 list-none" role="list">
+      {badges.map((badge) => (
+        <li class="flex flex-col items-center text-center gap-2 p-4">
+          <span class="text-4xl" aria-hidden="true">{badge.icon}</span>
+          <strong class="text-navy font-bold text-base">{badge.title}</strong>
+          <p class="text-gray-600 text-sm leading-relaxed">{badge.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

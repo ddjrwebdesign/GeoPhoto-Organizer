@@ -1,0 +1,128 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { label: 'Roof Replacement', href: '/services/roof-replacement' },
+  { label: 'Roof Repair', href: '/services/roof-repair' },
+  { label: 'Roof Inspection', href: '/services/roof-inspection' },
+  { label: 'Storm Damage', href: '/services/storm-damage' },
+  { label: 'Service Areas', href: '/service-area/raleigh' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<header id="site-header" class="sticky top-0 z-50 bg-white transition-shadow duration-200">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="/" class="flex flex-col leading-tight" aria-label="Dana Dean Roofing Company home">
+      <span class="text-navy font-extrabold text-xl tracking-tight">Dana Dean Roofing</span>
+      <span class="text-blue text-xs font-medium">Since 1990</span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-6">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`text-sm font-medium transition-colors hover:text-orange ${
+            currentPath === link.href ? 'text-orange' : 'text-text-dark'
+          }`}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a
+        href="tel:+19199867686"
+        class="text-navy font-semibold text-sm hover:text-orange transition-colors"
+        aria-label="Call (919) 986-7686"
+      >
+        (919) 986-7686
+      </a>
+      <a
+        href="#lead-form"
+        class="bg-orange text-white font-semibold text-sm px-4 py-2 rounded-lg hover:bg-orange/90 transition-colors"
+      >
+        Schedule Free Inspection
+      </a>
+    </div>
+
+    <button
+      id="mobile-menu-toggle"
+      class="lg:hidden p-2 text-navy"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="lg:hidden hidden bg-white border-t border-gray-100 shadow-lg"
+    role="dialog"
+    aria-label="Mobile navigation"
+  >
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`text-sm font-medium py-2 px-3 rounded-lg transition-colors hover:bg-gray-50 hover:text-orange ${
+            currentPath === link.href ? 'text-orange bg-orange/5' : 'text-text-dark'
+          }`}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="border-t border-gray-100 mt-2 pt-3 flex flex-col gap-2">
+        <a
+          href="tel:+19199867686"
+          class="text-navy font-semibold text-sm py-2 px-3 hover:text-orange transition-colors"
+        >
+          Call (919) 986-7686
+        </a>
+        <a
+          href="#lead-form"
+          class="bg-orange text-white font-semibold text-sm px-4 py-2 rounded-lg text-center hover:bg-orange/90 transition-colors"
+        >
+          Schedule Free Inspection
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      header?.classList.add('shadow-md');
+    } else {
+      header?.classList.remove('shadow-md');
+    }
+  });
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.contains('hidden') === false;
+    mobileMenu?.classList.toggle('hidden');
+    hamburgerIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+</script>

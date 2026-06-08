@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import TrustProofBar from '../../components/TrustProofBar.astro';
+import ServiceAreaGrid from '../../components/ServiceAreaGrid.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllSlugs, getPostBySlug, getServiceAreas } from '../../lib/wordpress';
+import { localBusinessSchema, serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
+import { buildTitle, BUSINESS } from '../../lib/seo';
+import { SERVICES } from '../../data/services';
+import type { ServiceData } from '../../data/services';
+
+export async function getStaticPaths() {
+  const staticSlugs = SERVICES.map((s) => s.slug);
+
+  let wpSlugs: string[] = [];
+  try {
+    wpSlugs = await getAllSlugs('services');
+  } catch {
+    // WordPress not available at build time
+  }
+
+  const allSlugs = [...new Set([...staticSlugs, ...wpSlugs])];
+  return allSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+
+const staticData: ServiceData | undefined = SERVICES.find((s) => s.slug === slug);
+
+let wpService: any = null;
+let serviceAreas: any[] = [];
+
+try {
+  [wpService, serviceAreas] = await Promise.all([
+    getPostBySlug('services', slug),
+    getServiceAreas(),
+  ]);
+} catch {
+  // WordPress not available
+}
+
+// WordPress data takes precedence when it exists; static data is the authoritative fallback.
+const serviceName = wpService?.title?.rendered ?? staticData?.name ?? slug;
+
+const serviceDescription =
+  wpService?.excerpt?.rendered?.replace(/<[^>]+>/g, '') ??
+  staticData?.seoDescription ??
+  `Professional ${serviceName} services in Raleigh, NC by Dana Dean Roofing.`;
+
+const heroHeadline = staticData?.heroHeadline ?? `${serviceName} in Raleigh, NC`;
+const heroSubheadline = staticData?.heroSubheadline ?? serviceDescription;
+
+const intro = staticData?.intro ?? null;
+const problems = staticData?.problems ?? [];
+const process = staticData?.process ?? [];
+const benefits = staticData?.benefits ?? [];
+const internalLinks = staticData?.internalLinks ?? [];
+const icon = staticData?.icon ?? '🏠';
+
+// Prefer WP ACF faqs when provided, otherwise use static faqs.
+const wpFaqs = (wpService?.acf?.faqs ?? []).map((f: any) => ({
+  question: f.question,
+  answer: f.answer,
+}));
+const displayFaqs = wpFaqs.length > 0 ? wpFaqs : (staticData?.faqs ?? []);
+
+// WordPress full content renders in place of the intro+problems layout when present.
+const wpContent = wpService?.content?.rendered ?? null;
+
+const pageUrl = `${BUSINESS.url}/services/${slug}`;
+
+const schema = JSON.stringify([
+  localBusinessSchema(),
+  serviceSchema(serviceName, serviceDescription, pageUrl),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Services', url: `${BUSINESS.url}/services` },
+    { name: serviceName, url: pageUrl },
+  ]),
+  ...(displayFaqs.length > 0 ? [faqSchema(displayFaqs)] : []),
+]);
+
+const title = buildTitle(staticData?.seoTitle ? staticData.seoTitle.split('|')[0].trim() : `${serviceName} in Raleigh, NC`);
+---
+
+<BaseLayout {title} description={serviceDescription} canonical={pageUrl} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath={`/services/${slug}`} />
+
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4">
+        <ol class="flex items-center gap-2 text-sm text-gray-500" role="list">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li><a href="/services/roof-replacement" class="hover:text-orange transition-colors">Services</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li class="text-navy font-medium" aria-current="page">{serviceName}</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <Hero
+      headline={heroHeadline}
+      subheadline={heroSubheadline}
+      ctaText="Schedule Free Inspection"
+    />
+
+    <TrustProofBar />
+
+    <!-- WordPress full content overrides static sections when present -->
+    {wpContent ? (
+      <section class="py-16 bg-white" aria-labelledby="wp-content-heading">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 id="wp-content-heading" class="text-3xl font-extrabold text-navy mb-8">
+            About Our {serviceName} Service
+          </h2>
+          <div class="prose prose-lg max-w-none text-gray-700" set:html={wpContent} />
+        </div>
+      </section>
+    ) : (
+      <>
+        <!-- Intro + Problems -->
+        {(intro || problems.length > 0) && (
+          <section class="py-16 bg-white" aria-labelledby="intro-heading">
+            <div class="max-w-7xl mx-auto px-4">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+                {intro && (
+                  <div>
+                    <h2 id="intro-heading" class="text-3xl font-extrabold text-navy mb-6">
+                      About Our {serviceName} Service
+                    </h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed">
+                      {intro.split('\n\n').map((paragraph) => (
+                        <p>{paragraph.trim()}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {problems.length > 0 && (
+                  <div class={intro ? '' : 'lg:col-span-2'}>
+                    <h2
+                      id={intro ? undefined : 'intro-heading'}
+                      class="text-2xl font-extrabold text-navy mb-6"
+                    >
+                      Common Problems We Solve
+                    </h2>
+                    <ul class="space-y-4" role="list">
+                      {problems.map((problem) => (
+                        <li class="flex gap-3">
+                          <span class="text-orange font-bold text-lg leading-none mt-0.5 shrink-0" aria-hidden="true">✓</span>
+                          <div>
+                            <strong class="text-navy font-bold block">{problem.title}</strong>
+                            <span class="text-gray-600 text-sm leading-relaxed">{problem.description}</span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+              </div>
+            </div>
+          </section>
+        )}
+
+        <!-- Process -->
+        {process.length > 0 && (
+          <section class="py-16 bg-gray-50" aria-labelledby="process-heading">
+            <div class="max-w-7xl mx-auto px-4">
+              <div class="text-center mb-12">
+                <h2 id="process-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+                  How It Works
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                  A clear, straightforward process from first call to final walkthrough.
+                </p>
+              </div>
+              <ol
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"
+                role="list"
+              >
+                {process.map((step) => (
+                  <li class="flex flex-col items-start gap-3 bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                    <span
+                      class="w-10 h-10 rounded-full bg-orange text-white font-extrabold text-sm flex items-center justify-center shrink-0"
+                      aria-label={`Step ${step.step}`}
+                    >
+                      {step.step}
+                    </span>
+                    <strong class="text-navy font-bold text-base leading-snug">{step.title}</strong>
+                    <p class="text-gray-600 text-sm leading-relaxed">{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        <!-- Benefits -->
+        {benefits.length > 0 && (
+          <section class="py-16 bg-white" aria-labelledby="benefits-heading">
+            <div class="max-w-7xl mx-auto px-4">
+              <div class="text-center mb-12">
+                <h2 id="benefits-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+                  Why Choose Dana Dean for {serviceName}
+                </h2>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-6" role="list">
+                {benefits.map((benefit) => (
+                  <li class="flex flex-col gap-3 bg-gray-50 border border-gray-100 rounded-xl p-6">
+                    <span class="text-2xl" aria-hidden="true">{icon}</span>
+                    <strong class="text-navy font-bold text-lg">{benefit.title}</strong>
+                    <p class="text-gray-600 text-sm leading-relaxed">{benefit.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </>
+    )}
+
+    <!-- FAQs -->
+    <FAQSection faqs={displayFaqs} />
+
+    <!-- Related Services / Internal Links -->
+    {internalLinks.length > 0 && (
+      <section class="py-10 bg-white border-t border-gray-100" aria-labelledby="related-services-heading">
+        <div class="max-w-7xl mx-auto px-4">
+          <h2 id="related-services-heading" class="text-lg font-bold text-navy mb-4">
+            Related Services
+          </h2>
+          <ul class="flex flex-wrap gap-3" role="list">
+            {internalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-block text-sm font-semibold text-orange border border-orange rounded-full px-5 py-2 hover:bg-orange hover:text-white transition-colors"
+                >
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <ServiceAreaGrid areas={serviceAreas} />
+    <FinalCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

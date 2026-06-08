@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopTrustBar from '../components/TopTrustBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { buildTitle } from '../lib/seo';
+
+const title = buildTitle('Contact Us | Dana Dean Roofing Company — Raleigh, NC');
+const description = 'Schedule a free roof inspection with Dana Dean Roofing. Call (919) 986-7686 or fill out our form. Raleigh roofing experts since 1990. No payment until satisfied.';
+---
+
+<BaseLayout {title} {description}>
+  <TopTrustBar />
+  <Header currentPath="/contact" />
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="bg-navy text-white py-20 lg:py-24" aria-labelledby="contact-hero-heading">
+      <div class="max-w-5xl mx-auto px-4 text-center">
+        <h1 id="contact-hero-heading" class="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight">
+          Contact Dana Dean Roofing Company
+        </h1>
+        <p class="text-xl lg:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          Get your free inspection scheduled today —{' '}
+          <a href="tel:+19199867686" class="text-orange font-bold hover:underline">(919) 986-7686</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Two-Column Contact Section -->
+    <section class="py-20 bg-white" aria-labelledby="contact-form-heading">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid lg:grid-cols-5 gap-12 items-start">
+
+          <!-- Left: Contact Form -->
+          <div class="lg:col-span-3">
+            <h2 id="contact-form-heading" class="text-2xl lg:text-3xl font-extrabold text-navy mb-2">
+              Request a Free Roof Inspection
+            </h2>
+            <p class="text-gray-600 mb-8 text-lg">
+              Fill out the form below and we'll reach out within one business day to schedule your inspection.
+              No obligation. No pressure. Just an honest assessment.
+            </p>
+
+            <form
+              name="contact-form"
+              method="POST"
+              action="#"
+              data-netlify="true"
+              class="space-y-5"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="contact-form" />
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="full-name" class="block text-sm font-semibold text-navy mb-1.5">
+                    Full Name <span class="text-orange" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="full_name"
+                    required
+                    autocomplete="name"
+                    placeholder="Jane Smith"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition"
+                  />
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-navy mb-1.5">
+                    Phone Number <span class="text-orange" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                    autocomplete="tel"
+                    placeholder="(919) 555-1234"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-navy mb-1.5">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="jane@example.com"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition"
+                />
+              </div>
+
+              <div>
+                <label for="address" class="block text-sm font-semibold text-navy mb-1.5">
+                  Property Address <span class="text-orange" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  required
+                  autocomplete="street-address"
+                  placeholder="123 Main St, Raleigh, NC 27601"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition"
+                />
+              </div>
+
+              <div>
+                <label for="service-type" class="block text-sm font-semibold text-navy mb-1.5">
+                  Service Type
+                </label>
+                <select
+                  id="service-type"
+                  name="service_type"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy bg-white focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition appearance-none"
+                >
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="roof-replacement">Roof Replacement</option>
+                  <option value="roof-repair">Roof Repair</option>
+                  <option value="roof-inspection">Free Roof Inspection</option>
+                  <option value="storm-damage">Storm Damage Assessment</option>
+                  <option value="commercial">Commercial Roofing</option>
+                  <option value="maintenance">Roof Maintenance</option>
+                  <option value="not-sure">Not Sure — Need Advice</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="best-time" class="block text-sm font-semibold text-navy mb-1.5">
+                  Best Time to Call
+                </label>
+                <select
+                  id="best-time"
+                  name="best_time_to_call"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy bg-white focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition appearance-none"
+                >
+                  <option value="" disabled selected>Select a time…</option>
+                  <option value="morning">Morning (8am – 12pm)</option>
+                  <option value="afternoon">Afternoon (12pm – 5pm)</option>
+                  <option value="evening">Evening (5pm – 7pm)</option>
+                  <option value="anytime">Anytime</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-navy mb-1.5">
+                  Message / Additional Details
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell us about your roof situation — age, visible damage, recent storms, etc."
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange focus:border-transparent transition resize-y"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-orange text-white font-bold text-lg px-8 py-4 rounded-xl hover:bg-orange/90 transition-colors focus:outline-none focus:ring-4 focus:ring-orange/30"
+              >
+                Request My Free Inspection
+              </button>
+
+              <p class="text-xs text-gray-500 text-center">
+                By submitting this form you agree to be contacted by Dana Dean Roofing Company. We respect your privacy and never share your information.
+              </p>
+            </form>
+          </div>
+
+          <!-- Right: Contact Info + Trust -->
+          <div class="lg:col-span-2 space-y-6">
+
+            <!-- Contact Info Card -->
+            <div class="bg-navy text-white rounded-2xl p-8">
+              <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+              <address class="not-italic space-y-4">
+                <div class="flex items-start gap-3">
+                  <span class="text-orange mt-0.5 text-lg flex-shrink-0">&#9679;</span>
+                  <div>
+                    <p class="font-semibold text-sm text-white/70 uppercase tracking-wider mb-1">Address</p>
+                    <p class="text-white">3605 Trawick Cir</p>
+                    <p class="text-white">Raleigh, NC 27604</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-orange mt-0.5 text-lg flex-shrink-0">&#9679;</span>
+                  <div>
+                    <p class="font-semibold text-sm text-white/70 uppercase tracking-wider mb-1">Phone</p>
+                    <a
+                      href="tel:+19199867686"
+                      class="text-white text-xl font-bold hover:text-orange transition-colors"
+                      aria-label="Call Dana Dean Roofing at (919) 986-7686"
+                    >
+                      (919) 986-7686
+                    </a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-orange mt-0.5 text-lg flex-shrink-0">&#9679;</span>
+                  <div>
+                    <p class="font-semibold text-sm text-white/70 uppercase tracking-wider mb-1">Email</p>
+                    <a
+                      href="mailto:danadeanroofing@gmail.com"
+                      class="text-white hover:text-orange transition-colors"
+                    >
+                      danadeanroofing@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-orange mt-0.5 text-lg flex-shrink-0">&#9679;</span>
+                  <div>
+                    <p class="font-semibold text-sm text-white/70 uppercase tracking-wider mb-1">Hours</p>
+                    <p class="text-white">Mon – Fri: 7:00am – 6:00pm</p>
+                    <p class="text-white">Sat: 8:00am – 2:00pm</p>
+                    <p class="text-white/60 text-sm mt-1">Emergency calls answered any time.</p>
+                  </div>
+                </div>
+              </address>
+            </div>
+
+            <!-- Trust Bullets -->
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 space-y-4">
+              <h3 class="font-bold text-navy text-lg">Why Homeowners Choose Us</h3>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                  <span class="text-orange font-bold text-lg flex-shrink-0">&#10003;</span>
+                  <span class="text-gray-700 text-sm leading-relaxed">
+                    <strong class="text-navy">35+ years serving Raleigh.</strong> Second-generation family business founded in 1990.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-orange font-bold text-lg flex-shrink-0">&#10003;</span>
+                  <span class="text-gray-700 text-sm leading-relaxed">
+                    <strong class="text-navy">Free, honest inspections.</strong> You get a roofer's opinion, not a sales pitch.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-orange font-bold text-lg flex-shrink-0">&#10003;</span>
+                  <span class="text-gray-700 text-sm leading-relaxed">
+                    <strong class="text-navy">No payment until satisfied.</strong> We don't take your money until the job is done right.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Call-Out -->
+    <section class="bg-orange py-14" aria-label="Emergency roofing contact">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-2xl lg:text-3xl font-extrabold text-white mb-4">
+          Storm Damage or Active Leak?
+        </h2>
+        <p class="text-white/90 text-xl mb-8 max-w-2xl mx-auto leading-relaxed">
+          Don't wait. Water damage compounds fast. Call us now and we'll prioritize your call.
+        </p>
+        <a
+          href="tel:+19199867686"
+          class="inline-flex items-center gap-3 bg-white text-orange font-extrabold text-2xl px-10 py-5 rounded-xl hover:bg-white/90 transition-colors shadow-lg"
+          aria-label="Call Dana Dean Roofing for emergency service at (919) 986-7686"
+        >
+          Call Now: (919) 986-7686
+        </a>
+        <p class="text-white/80 text-sm mt-5">
+          We prioritize emergency calls for storm damage and active leaks. Available after hours.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</BaseLayout>

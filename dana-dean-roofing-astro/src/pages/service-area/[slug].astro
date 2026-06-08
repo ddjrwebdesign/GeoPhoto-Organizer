@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopTrustBar from '../../components/TopTrustBar.astro';
+import Header from '../../components/Header.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import TrustProofBar from '../../components/TrustProofBar.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllSlugs, getPostBySlug, getReviews } from '../../lib/wordpress';
+import { localBusinessSchema, breadcrumbSchema } from '../../lib/schema';
+import { buildTitle, BUSINESS } from '../../lib/seo';
+import { CITIES } from '../../data/cities';
+import type { CityData } from '../../data/cities';
+
+export async function getStaticPaths() {
+  const staticSlugs = CITIES.map((c) => c.slug);
+
+  let wpSlugs: string[] = [];
+  try {
+    wpSlugs = await getAllSlugs('service_areas');
+  } catch {
+    // WordPress not available at build time
+  }
+
+  const allSlugs = [...new Set([...staticSlugs, ...wpSlugs])];
+  return allSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+
+const staticData: CityData | undefined = CITIES.find((c) => c.slug === slug);
+
+let wpArea: any = null;
+let reviews: any[] = [];
+
+try {
+  [wpArea, reviews] = await Promise.all([
+    getPostBySlug('service_areas', slug),
+    getReviews(),
+  ]);
+} catch {
+  // WordPress not available
+}
+
+// WordPress data takes precedence; static data is the authoritative fallback.
+const cityName = wpArea?.title?.rendered ?? staticData?.name
+  ?? slug.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
+
+const description =
+  wpArea?.acf?.city_meta_description ??
+  staticData?.seoDescription ??
+  `Dana Dean Roofing Company provides expert roof replacement, repair, inspections, and storm damage help in ${cityName}, NC. Family-owned since 1990. Free inspections. Call (919) 986-7686.`;
+
+const title = buildTitle(
+  wpArea?.acf?.city_seo_title ?? staticData?.seoTitle ?? `Roofing Company in ${cityName}, NC`
+);
+
+const intro = wpArea?.acf?.local_intro_paragraph ?? staticData?.intro ?? null;
+const commonProblems = staticData?.commonProblems ?? [];
+const neighborhoodsServed = staticData?.neighborhoodsServed ?? [];
+const whyChooseUs = staticData?.whyChooseUs ?? [];
+const servicesOffered = staticData?.servicesOffered ?? [
+  { name: 'Roof Replacement', href: '/services/roof-replacement' },
+  { name: 'Roof Repair', href: '/services/roof-repair' },
+  { name: 'Free Roof Inspection', href: '/services/roof-inspection' },
+  { name: 'Storm Damage Help', href: '/services/storm-damage' },
+  { name: 'Commercial Roofing', href: '/services/commercial-roofing' },
+  { name: 'Roof Maintenance', href: '/services/roof-maintenance' },
+];
+const internalLinks = staticData?.internalLinks ?? [];
+
+const wpFaqs = (wpArea?.acf?.city_specific_faqs ?? []).map((f: any) => ({
+  question: f.question,
+  answer: f.answer,
+}));
+const displayFaqs = wpFaqs.length > 0 ? wpFaqs : (staticData?.faqs ?? []);
+
+const pageUrl = `${BUSINESS.url}/service-area/${slug}`;
+
+const schema = JSON.stringify([
+  localBusinessSchema({
+    areaServed: {
+      '@type': 'City',
+      name: cityName,
+      containedInPlace: { '@type': 'State', name: 'North Carolina' },
+    },
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: BUSINESS.url },
+    { name: 'Service Areas', url: `${BUSINESS.url}/service-area/raleigh` },
+    { name: cityName, url: pageUrl },
+  ]),
+]);
+---
+
+<BaseLayout {title} {description} canonical={pageUrl} schema={schema}>
+  <TopTrustBar />
+  <Header currentPath={`/service-area/${slug}`} />
+
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4">
+        <ol class="flex items-center gap-2 text-sm text-gray-500" role="list">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li><a href="/service-area/raleigh" class="hover:text-orange transition-colors">Service Areas</a></li>
+          <li aria-hidden="true" class="text-gray-300">/</li>
+          <li class="text-navy font-medium" aria-current="page">{cityName}</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-navy to-blue text-white py-16 lg:py-24" aria-labelledby="city-hero-heading">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-orange font-semibold text-sm uppercase tracking-wider mb-4">
+              Serving {cityName} Since 1990
+            </p>
+            <h1 id="city-hero-heading" class="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">
+              Roofing Company in {cityName}, NC
+            </h1>
+            <p class="text-white/80 text-lg mb-4 leading-relaxed">
+              {description}
+            </p>
+            <ul class="flex flex-col gap-1 text-white/70 text-sm mb-8" role="list">
+              <li class="flex gap-2 items-center"><span class="text-orange" aria-hidden="true">✓</span> Hand-nailed installation — no staples</li>
+              <li class="flex gap-2 items-center"><span class="text-orange" aria-hidden="true">✓</span> 10-year transferable craftsmanship warranty</li>
+              <li class="flex gap-2 items-center"><span class="text-orange" aria-hidden="true">✓</span> No payment until you are satisfied</li>
+              <li class="flex gap-2 items-center"><span class="text-orange" aria-hidden="true">✓</span> Free, no-pressure roof inspection</li>
+            </ul>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="#lead-form"
+                class="bg-orange text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-orange/90 transition-colors text-lg"
+              >
+                Get Your Free {cityName} Inspection
+              </a>
+              <a
+                href="tel:+19199867686"
+                class="border-2 border-white text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-white hover:text-navy transition-colors text-lg"
+                aria-label="Call Dana Dean Roofing at (919) 986-7686"
+              >
+                Call (919) 986-7686
+              </a>
+            </div>
+          </div>
+          <div id="lead-form">
+            <LeadForm />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <TrustProofBar />
+
+    <!-- Intro / About Section -->
+    {intro && (
+      <section class="py-16 bg-white" aria-labelledby="city-intro-heading">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 id="city-intro-heading" class="text-3xl font-extrabold text-navy mb-8">
+            Trusted Roofers in {cityName}, NC
+          </h2>
+          <div class="space-y-5 text-gray-700 leading-relaxed text-lg">
+            {intro.split('\n\n').map((paragraph: string) => (
+              <p>{paragraph.trim()}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Services Offered -->
+    {servicesOffered.length > 0 && (
+      <section class="py-16 bg-gray-50" aria-labelledby="services-offered-heading">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center mb-12">
+            <h2 id="services-offered-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+              Roofing Services in {cityName}
+            </h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+              Every service backed by our hand-nailed quality standard and 10-year transferable warranty.
+            </p>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+            {servicesOffered.map((service) => (
+              <li>
+                <a
+                  href={service.href}
+                  class="flex items-center gap-4 bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-orange transition-all group"
+                >
+                  <span class="w-10 h-10 rounded-full bg-orange/10 flex items-center justify-center shrink-0 group-hover:bg-orange/20 transition-colors" aria-hidden="true">
+                    <span class="text-orange font-bold">→</span>
+                  </span>
+                  <span class="font-bold text-navy group-hover:text-orange transition-colors">
+                    {service.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- Common Problems -->
+    {commonProblems.length > 0 && (
+      <section class="py-16 bg-white" aria-labelledby="problems-heading">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center mb-12">
+            <h2 id="problems-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+              Common Roofing Problems in {cityName}
+            </h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+              Local conditions create specific roofing challenges. Here is what {cityName} homeowners most often face.
+            </p>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+            {commonProblems.map((problem) => (
+              <li class="flex flex-col gap-3 bg-gray-50 border border-gray-100 rounded-xl p-6">
+                <span class="w-8 h-8 rounded-full bg-orange flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="text-white font-bold text-sm">!</span>
+                </span>
+                <strong class="text-navy font-bold text-base">{problem.title}</strong>
+                <p class="text-gray-600 text-sm leading-relaxed">{problem.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- Neighborhoods Served -->
+    {neighborhoodsServed.length > 0 && (
+      <section class="py-14 bg-gray-50 border-y border-gray-100" aria-labelledby="neighborhoods-heading">
+        <div class="max-w-7xl mx-auto px-4">
+          <h2 id="neighborhoods-heading" class="text-2xl font-extrabold text-navy mb-6">
+            Neighborhoods We Serve in {cityName}
+          </h2>
+          <ul class="flex flex-wrap gap-3" role="list">
+            {neighborhoodsServed.map((neighborhood) => (
+              <li>
+                <span class="inline-block bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold text-navy shadow-sm">
+                  {neighborhood}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 text-gray-500 text-sm">
+            Don't see your neighborhood? Call us — we likely serve your area.{' '}
+            <a href="tel:+19199867686" class="text-orange font-semibold hover:underline">(919) 986-7686</a>
+          </p>
+        </div>
+      </section>
+    )}
+
+    <!-- Why Choose Dana Dean -->
+    {whyChooseUs.length > 0 && (
+      <section class="py-16 bg-navy text-white" aria-labelledby="why-choose-heading">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center mb-12">
+            <h2 id="why-choose-heading" class="text-3xl lg:text-4xl font-extrabold mb-4">
+              Why {cityName} Homeowners Choose Dana Dean Roofing
+            </h2>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-6" role="list">
+            {whyChooseUs.map((reason) => (
+              <li class="flex flex-col gap-3 bg-white/10 border border-white/20 rounded-xl p-6">
+                <span class="text-orange font-bold text-xl" aria-hidden="true">✓</span>
+                <strong class="text-white font-bold text-lg">{reason.title}</strong>
+                <p class="text-white/75 text-sm leading-relaxed">{reason.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- FAQs -->
+    {displayFaqs.length > 0 && (
+      <FAQSection faqs={displayFaqs} />
+    )}
+
+    <!-- Internal Links -->
+    {internalLinks.length > 0 && (
+      <section class="py-10 bg-white border-t border-gray-100" aria-labelledby="related-links-heading">
+        <div class="max-w-7xl mx-auto px-4">
+          <h2 id="related-links-heading" class="text-lg font-bold text-navy mb-4">
+            Related Cities &amp; Services
+          </h2>
+          <ul class="flex flex-wrap gap-3" role="list">
+            {internalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-block text-sm font-semibold text-orange border border-orange rounded-full px-5 py-2 hover:bg-orange hover:text-white transition-colors"
+                >
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <ReviewsSection reviews={reviews} />
+
+    <!-- Final CTA (city-specific) -->
+    <section class="py-16 bg-orange text-white" aria-labelledby="final-cta-heading">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 id="final-cta-heading" class="text-3xl lg:text-4xl font-extrabold mb-4">
+          Ready to Protect Your {cityName} Home?
+        </h2>
+        <p class="text-white/85 text-lg mb-8 max-w-2xl mx-auto">
+          Get your free, no-pressure roof inspection from a second-generation roofing family. No obligation. Honest assessment. Results the same day.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#lead-form"
+            class="bg-white text-navy font-bold px-8 py-4 rounded-xl text-center hover:bg-gray-100 transition-colors text-lg"
+          >
+            Schedule Free {cityName} Inspection
+          </a>
+          <a
+            href="tel:+19199867686"
+            class="border-2 border-white text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-white hover:text-navy transition-colors text-lg"
+            aria-label="Call Dana Dean Roofing at (919) 986-7686"
+          >
+            Call (919) 986-7686
+          </a>
+        </div>
+        <p class="mt-6 text-white/70 text-sm">
+          Licensed &amp; Insured &middot; 10-Year Transferable Warranty &middot; No Payment Until Satisfied
+        </p>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</BaseLayout>

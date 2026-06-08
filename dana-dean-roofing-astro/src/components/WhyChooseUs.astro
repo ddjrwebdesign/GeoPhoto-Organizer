@@ -1,0 +1,86 @@
+---
+const reasons = [
+  {
+    icon: '🔨',
+    title: 'Hand-Nailed Installation',
+    description: 'Every shingle is hand-nailed, not stapled. This produces a stronger, longer-lasting roof that holds up to wind and weather.',
+  },
+  {
+    icon: '📅',
+    title: '35+ Years of Experience',
+    description: 'Founded in 1990, we bring second-generation expertise to every project. We have seen every type of roof problem and how to fix it right.',
+  },
+  {
+    icon: '🛡️',
+    title: 'Transferable Warranty',
+    description: 'Our 10-year workmanship warranty transfers to the next owner, adding real value to your home when you sell.',
+  },
+  {
+    icon: '✋',
+    title: 'No Payment Until Satisfied',
+    description: "We stand behind our work. You don't pay until the job is completed to your satisfaction — no exceptions.",
+  },
+  {
+    icon: '🔍',
+    title: 'Free Honest Inspections',
+    description: 'Our inspections are performed by experienced roofers who tell you the truth — even if the answer is that you do not need a new roof yet.',
+  },
+  {
+    icon: '📋',
+    title: 'Insurance Claim Experts',
+    description: 'We have worked hundreds of insurance claims. We know how to document damage, communicate with adjusters, and maximize your settlement.',
+  },
+];
+
+const stats = [
+  { value: '500+', label: 'Roofs Replaced' },
+  { value: '35+', label: 'Years in Business' },
+  { value: '10-Year', label: 'Transferable Warranty' },
+  { value: '5-Star', label: 'Google Rated' },
+];
+---
+
+<section class="bg-navy text-white py-16 lg:py-24" aria-labelledby="why-choose-heading">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+      <div class="lg:col-span-3">
+        <h2 id="why-choose-heading" class="text-3xl lg:text-4xl font-extrabold mb-10">
+          Why Raleigh Homeowners Choose Dana Dean Roofing
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          {reasons.map((reason) => (
+            <div class="flex gap-4">
+              <span class="text-3xl shrink-0 mt-1" aria-hidden="true">{reason.icon}</span>
+              <div>
+                <h3 class="font-bold text-lg mb-1">{reason.title}</h3>
+                <p class="text-white/70 text-sm leading-relaxed">{reason.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="bg-blue/40 border border-white/10 rounded-2xl p-8 h-full flex flex-col justify-center">
+          <h3 class="font-bold text-xl mb-8 text-center">Dana Dean By the Numbers</h3>
+          <div class="grid grid-cols-2 gap-6">
+            {stats.map((stat) => (
+              <div class="text-center">
+                <p class="text-4xl font-extrabold text-orange mb-1">{stat.value}</p>
+                <p class="text-white/70 text-sm">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <div class="mt-8 border-t border-white/10 pt-6">
+            <a
+              href="#lead-form"
+              class="block w-full text-center bg-orange text-white font-bold py-4 rounded-xl hover:bg-orange/90 transition-colors"
+            >
+              Get Your Free Inspection
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

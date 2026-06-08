@@ -1,0 +1,65 @@
+---
+interface Props {
+  areas?: any[];
+}
+
+const { areas = [] } = Astro.props;
+
+const fallbackAreas = [
+  { name: 'Raleigh', slug: 'raleigh' },
+  { name: 'Cary', slug: 'cary' },
+  { name: 'Apex', slug: 'apex' },
+  { name: 'Wake Forest', slug: 'wake-forest' },
+  { name: 'Clayton', slug: 'clayton' },
+  { name: 'Garner', slug: 'garner' },
+  { name: 'Fuquay-Varina', slug: 'fuquay-varina' },
+  { name: 'Holly Springs', slug: 'holly-springs' },
+  { name: 'Knightdale', slug: 'knightdale' },
+  { name: 'Morrisville', slug: 'morrisville' },
+  { name: 'Wendell', slug: 'wendell' },
+  { name: 'Zebulon', slug: 'zebulon' },
+  { name: 'Angier', slug: 'angier' },
+  { name: 'Willow Spring', slug: 'willow-spring' },
+  { name: 'Youngsville', slug: 'youngsville' },
+  { name: 'Durham', slug: 'durham' },
+];
+
+const displayAreas = areas.length > 0
+  ? areas.map((a: any) => ({
+      name: a.title?.rendered ?? a.name ?? a.slug,
+      slug: a.slug,
+    }))
+  : fallbackAreas;
+---
+
+<section class="bg-gray-light py-16" aria-labelledby="service-areas-heading">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 id="service-areas-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+        Roofing Services Across the Triangle
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        We serve communities throughout the Raleigh–Durham–Chapel Hill Triangle area.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-3 justify-center mb-8">
+      {displayAreas.map((area) => (
+        <a
+          href={`/service-area/${area.slug}`}
+          class="inline-block bg-white border border-gray-200 text-navy font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-navy hover:text-white hover:border-navy transition-colors shadow-sm"
+        >
+          {area.name}
+        </a>
+      ))}
+    </div>
+
+    <p class="text-center text-gray-500 text-sm">
+      Don't see your city?{' '}
+      <a href="tel:+19199867686" class="text-orange font-semibold hover:underline">
+        Call us
+      </a>{' '}
+      — we likely serve your area.
+    </p>
+  </div>
+</section>

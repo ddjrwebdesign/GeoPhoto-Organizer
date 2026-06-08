@@ -1,0 +1,67 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Free Inspection',
+    description: 'We schedule a no-cost, no-pressure inspection at your convenience. An experienced roofer — not a salesperson — assesses your roof.',
+  },
+  {
+    number: '02',
+    title: 'Honest Assessment',
+    description: 'We tell you exactly what we find, with photos. If you need a repair instead of a replacement, we will say so.',
+  },
+  {
+    number: '03',
+    title: 'Material Selection',
+    description: 'Choose from a range of shingle styles, colors, and manufacturers. We explain the differences so you can make a confident decision.',
+  },
+  {
+    number: '04',
+    title: 'Professional Installation',
+    description: 'Our experienced crew hand-nails every shingle. We protect your landscaping, clean up daily, and keep you informed throughout.',
+  },
+  {
+    number: '05',
+    title: 'Final Walkthrough',
+    description: 'We walk the job with you when done. You inspect everything. You do not pay until you are completely satisfied.',
+  },
+];
+---
+
+<section class="bg-white py-16 lg:py-24" aria-labelledby="process-heading">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-14">
+      <h2 id="process-heading" class="text-3xl lg:text-4xl font-extrabold text-navy mb-4">
+        What to Expect: Our Simple Roofing Process
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+        From your first call to the final walkthrough, we keep things clear, honest, and stress-free.
+      </p>
+    </div>
+
+    <div class="relative">
+      <div class="hidden lg:block absolute top-8 left-0 right-0 h-0.5 bg-gray-200 z-0" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 relative z-10">
+        {steps.map((step) => (
+          <div class="flex flex-col items-center text-center lg:items-center">
+            <div class="w-16 h-16 bg-orange text-white rounded-full flex items-center justify-center font-extrabold text-lg mb-4 shrink-0 relative z-10 ring-4 ring-white">
+              {step.number}
+            </div>
+            <h3 class="font-bold text-navy text-base mb-2">{step.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="text-center mt-14">
+      <a
+        href="#lead-form"
+        class="inline-block bg-orange text-white font-bold px-10 py-4 rounded-xl hover:bg-orange/90 transition-colors text-lg"
+      >
+        Start with a Free Inspection
+      </a>
+    </div>
+  </div>
+</section>
