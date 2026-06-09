@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Dean Roofing — Tailgate Wrap Mockup</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #111;
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 32px 24px 64px;
+    min-height: 100vh;
+  }
+
+  header {
+    max-width: 1300px;
+    margin: 0 auto 36px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 800;
+    color: #FF8C00;
+    line-height: 1.1;
+  }
+  header p {
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-bottom: 3px;
+  }
+
+  .section-label {
+    max-width: 1300px;
+    margin: 0 auto 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #555;
+  }
+
+  /* ── MOCKUP ──────────────────────────────────── */
+  .mockup-wrap {
+    max-width: 1300px;
+    margin: 0 auto 48px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.7);
+    position: relative;
+  }
+  .mockup-wrap img.truck {
+    width: 100%;
+    display: block;
+  }
+  /* Overlay positioned to cover the tailgate face */
+  .design-overlay {
+    position: absolute;
+    /* Calibrated to the 2014 F-150 tailgate surface in the photo */
+    left:   5.3%;
+    top:    12.8%;
+    width:  89.5%;
+    height: 74.5%;
+    overflow: hidden;
+    border-radius: 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.93;
+  }
+  .design-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  /* ── STANDALONE DESIGN ───────────────────────── */
+  .design-full {
+    max-width: 1300px;
+    margin: 0 auto 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+  .design-full img {
+    width: 100%;
+    display: block;
+  }
+
+  /* ── SPECS TABLE ─────────────────────────────── */
+  .specs {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: #1c1c1c;
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .spec-item h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #FF8C00;
+    margin-bottom: 6px;
+  }
+  .spec-item p {
+    font-size: 15px;
+    color: #ddd;
+    font-weight: 600;
+  }
+  .spec-item small {
+    display: block;
+    font-size: 11px;
+    color: #666;
+    margin-top: 3px;
+  }
+
+  .figma-link {
+    max-width: 1300px;
+    margin: 24px auto 0;
+    text-align: center;
+  }
+  .figma-link a {
+    display: inline-block;
+    background: #FF8C00;
+    color: #000;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    transition: background .2s;
+  }
+  .figma-link a:hover { background: #FFB347; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Dana Dean Roofing Company</h1>
+    <p>2014 Ford F-150 Tailgate Wrap — Mockup Preview</p>
+  </div>
+</header>
+
+<!-- MOCK-UP ON VEHICLE -->
+<p class="section-label">Mock-up on vehicle</p>
+<div class="mockup-wrap">
+  <img class="truck" src="truck-tailgate.jpg" alt="2014 F-150 tailgate">
+  <div class="design-overlay">
+    <img src="figma-design.png" alt="Tailgate wrap design">
+  </div>
+</div>
+
+<!-- STANDALONE DESIGN ARTWORK -->
+<p class="section-label">Design artwork (print-ready)</p>
+<div class="design-full">
+  <img src="figma-design.png" alt="Dana Dean Roofing tailgate wrap design">
+</div>
+
+<!-- PRINT SPECS -->
+<div class="specs">
+  <div class="spec-item">
+    <h3>Tailgate Size</h3>
+    <p>67" × 22"</p>
+    <small>2014 Ford F-150 standard bed</small>
+  </div>
+  <div class="spec-item">
+    <h3>Canvas (Figma)</h3>
+    <p>2010 × 660 pt</p>
+    <small>1 pt = 1/72" at 72 DPI</small>
+  </div>
+  <div class="spec-item">
+    <h3>Print Resolution</h3>
+    <p>150–300 DPI</p>
+    <small>Output at 10,050 × 3,300 px min</small>
+  </div>
+  <div class="spec-item">
+    <h3>Primary Color</h3>
+    <p>#FF8C00 → #C03200</p>
+    <small>Bright orange gradient</small>
+  </div>
+  <div class="spec-item">
+    <h3>Accent Color</h3>
+    <p>#FFD700</p>
+    <small>Gold — badges &amp; website</small>
+  </div>
+  <div class="spec-item">
+    <h3>Phone</h3>
+    <p>(919) 986-7686</p>
+    <small>Primary call-to-action</small>
+  </div>
+  <div class="spec-item">
+    <h3>Website</h3>
+    <p>danadeancoroofing.com</p>
+    <small>Secondary CTA</small>
+  </div>
+  <div class="spec-item">
+    <h3>F-150 Emblem</h3>
+    <p>Remove before install</p>
+    <small>Left side badge — vinyl covers area</small>
+  </div>
+</div>
+
+<div class="figma-link" style="margin-top:32px">
+  <a href="https://www.figma.com/design/KAdSeRCqVFGmASnnlWI71V" target="_blank">
+    ✏ Edit in Figma
+  </a>
+</div>
+
+</body>
+</html>
