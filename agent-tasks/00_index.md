@@ -21,6 +21,7 @@ Full strategy: `../Dana_Dean_Roofing_Strategy.md`
 | 7 | `07_content_blog.md` | Blog & Project Content | 2–3 | 04 |
 | 8 | `08_companycam_datapins.md` | CompanyCam + DataPins Workflow | 2–3 | 02, 05 |
 | 9 | `09_measurement.md` | Measurement & Reporting | 1–3 | 01, 03 |
+| 10 | `10_insurance_claim_scope_review.md` | Insurance Claim Scope Review (Rebuild Phase) | Ongoing | — |
 
 ---
 
@@ -41,6 +42,9 @@ Full strategy: `../Dana_Dean_Roofing_Strategy.md`
 - `05_city_pages.md` — Requires 04 complete.
 - `07_content_blog.md` — Requires 04 complete.
 - `08_companycam_datapins.md` — Requires 02 and 05 in progress.
+
+### Ongoing / As-Needed
+- `10_insurance_claim_scope_review.md` — Run per approved claim, independent of the SEO timeline above.
 
 ---
 
@@ -66,3 +70,4 @@ Full strategy: `../Dana_Dean_Roofing_Strategy.md`
 | 07 Content/Blog | Not started | | |
 | 08 CompanyCam/DataPins | Not started | | |
 | 09 Measurement | Not started | | |
+| 10 Insurance Claim Scope Review | Available (skill built) | | |
